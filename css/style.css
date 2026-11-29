@@ -237,3 +237,27 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--leaf); outline-
   .caret { animation: none; }
   * { transition: none !important; }
 }
+
+/* ---------- 案3：明るいヒーロー＋若葉マーク ---------- */
+.hero { background: #eaf0f4; color: var(--ai); }
+.brand-en { color: #5d7088; }
+.nav a:hover { color: var(--leaf); }
+.nav .nav-contact { border-color: var(--ai); }
+.nav .nav-contact:hover { background: var(--ai); color: white; }
+.hero-role { color: #4c5d73; }
+.manuscript, .manuscript > span { border-color: #8fa8c8; }
+.manuscript > span { background: #ffffffb3; }
+.codeline { background: var(--ai); color: white; }
+.codeline-num { display: flex; align-items: center; justify-content: flex-end; gap: calc(var(--cell) * .14); }
+.wakaba { width: auto; height: calc(var(--cell) * .5); flex: none; }
+.hero-lead { color: #2f3d52; }
+.btn--light { background: var(--ai); border-color: var(--ai); color: white; }
+.btn--light:hover { background: var(--leaf); border-color: var(--leaf); }
+.btn--line { border-color: var(--ai); color: var(--ai); }
+.btn--line:hover { background: var(--ai); color: white; }
+.hero a:focus-visible, .hero button:focus-visible { outline-color: var(--leaf); }
+@media (max-width: 720px) {
+  .nav-toggle { border-color: #16233f60; color: var(--ai); }
+  .nav { background: white; }
+  .codeline-num { width: calc(var(--cell) * 1.05); }
+}
