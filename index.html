@@ -7,134 +7,140 @@
   <title>青木一英 ポートフォリオ｜Webデザイン・プログラミング</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main">本文へスキップ</a>
 
   <header class="hero" id="top">
-    <div class="site-header">
-      <a class="site-logo" href="#top" aria-label="トップへ">Kazuhide Aoki<span class="logo-dot">.</span></a>
+    <div class="bar">
+      <a class="brand" href="#top"><span class="brand-ja">青木 一英</span><span class="brand-en">Kazuhide Aoki</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span class="visually-hidden">メニュー</span><span class="nav-toggle-bar" aria-hidden="true"></span></button>
-      <nav class="main-nav" id="main-nav" aria-label="メインナビゲーション">
+      <nav class="nav" id="main-nav" aria-label="メインナビゲーション">
         <a href="#points">採用ご担当の方へ</a>
         <a href="#works">制作物</a>
         <a href="#skills">スキル</a>
         <a href="#profile">経歴</a>
-        <a class="contact-link" href="#contact">連絡する</a>
+        <a class="nav-contact" href="#contact">連絡する</a>
       </nav>
     </div>
-    <div class="hero-content">
-      <p class="eyebrow"><span></span>WEB DESIGN &amp; PROGRAMMING TRAINEE / CHIBA</p>
-      <h1 class="hero-title-en">Make it clear.<br>Make it <em>work.</em></h1>
-      <p class="hero-description">伝わるデザインと、プログラムを。<br>記者として磨いた「伝える力」を、Webとコードに。</p>
-      <p class="hero-name">青木 一英<span>Kazuhide Aoki</span></p>
-      <div class="hero-actions">
-        <a class="button button--light" href="#works">制作物を見る</a>
-        <a class="button button--ghost" href="#contact">連絡する</a>
+
+    <div class="hero-body">
+      <p class="hero-role">Webデザイン・プログラミングを学ぶ職業訓練生／千葉</p>
+      <h1 class="hero-title">
+        <span class="visually-hidden">Make it clear. Make it work.</span>
+        <span class="manuscript" aria-hidden="true"><span>M</span><span>a</span><span>k</span><span>e</span><span></span><span>i</span><span>t</span><span></span><span>c</span><span>l</span><span>e</span><span>a</span><span>r</span><span>.</span></span>
+        <span class="codeline" aria-hidden="true"><span class="codeline-num">2</span><span class="codeline-text">Make it work.</span><span class="caret"></span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lead">伝わるデザインと、プログラムを。<br>記者として磨いた「伝える力」を、Webとコードに。</p>
+        <div class="hero-actions">
+          <a class="btn btn--light" href="#works">制作物を見る</a>
+          <a class="btn btn--line" href="#contact">連絡する</a>
+        </div>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="section" id="points" aria-labelledby="points-heading">
-      <div class="section-heading">
-        <p class="section-label">FOR RECRUITERS</p>
+    <section class="block" id="points" aria-labelledby="points-heading">
+      <div class="block-head">
         <h2 id="points-heading">採用ご担当の方へ</h2>
-        <p class="section-lead">30秒でお伝えしたい、3つのことです。</p>
+        <p>30秒でお伝えしたい、3つのことです。</p>
       </div>
-      <ol class="points">
-        <li class="point">
-          <span class="point-number">01</span>
-          <h3>動くものを、作っています</h3>
-          <p>職業訓練の課題で、架空の医院のWebサイトと、スタッフが使う「院内システム」を作りました。予約・相談の受け付けから、お知らせの更新まで実際に動きます。</p>
-          <a class="text-link" href="#works">制作物を見る</a>
-        </li>
-        <li class="point">
-          <span class="point-number">02</span>
-          <h3>毎日、手を動かして学んでいます</h3>
-          <p>2026年9月から職業訓練校でWebアプリ・UI/UX・AIを学び、いまはJavaに取り組んでいます。授業の前に家で予習し、毎日の学習記録をつけています。</p>
-          <a class="text-link" href="#skills">スキルを見る</a>
-        </li>
-        <li class="point">
-          <span class="point-number">03</span>
-          <h3>記者の経験を、制作と開発に生かします</h3>
-          <p>相手の話を聞いて要点をつかむ。事実を確かめる。締め切りを守る。新聞社で身につけたことは、要件の聞き取りやテスト、チームでの仕事にそのまま生きると考えています。</p>
-          <a class="text-link" href="#profile">経歴を見る</a>
-        </li>
-      </ol>
-    </section>
-
-    <section class="section section--tint" id="works" aria-labelledby="works-heading">
-      <div class="section-heading">
-        <p class="section-label">WORKS</p>
-        <h2 id="works-heading">制作物</h2>
-      </div>
-
-      <article class="feature">
-        <a class="feature-image" href="./sato-clinic/site/" aria-label="佐藤医院のサイトを開く">
-          <img src="./assets/sato-clinic-top.jpg" width="1200" height="750" alt="佐藤医院のトップページ。医院の外観写真と「地域に根ざした医療」の見出し、診療時間の表" loading="lazy">
-        </a>
-        <div class="feature-body">
-          <p class="tag">Webサイト＋院内システム</p>
-          <h3>佐藤医院（架空の医院）</h3>
-          <p>職業訓練の課題として、架空の医院のWebサイトを、デザインから公開まで手がけました。サイトの裏側には、医院のスタッフがボタン操作だけで使える「院内システム」があります。</p>
-          <dl class="feature-list">
-            <div><dt>作ったもの</dt><dd>トップと下層ページのサイト、予約・相談のWebフォーム、院内システム（お知らせ・よくあるご質問の追加・編集・公開、届いた相談の対応状況とメモの管理）</dd></div>
-            <div><dt>工夫したこと</dt><dd>スタッフが「公開」にした内容だけがサイトに出る仕組み。通信がうまくいかないときも、もとの内容を表示してページが空にならないようにしました。動作は自動テストで確かめています。</dd></div>
-            <div><dt>使った技術</dt><dd><ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Apps Script</li><li>Googleスプレッドシート</li><li>Figma</li><li>GitHub Pages</li><li>自動テスト（Node.js・Playwright）</li></ul></dd></div>
-          </dl>
-          <div class="feature-actions">
-            <a class="button" href="./sato-clinic/site/">サイトを見る</a>
-            <a class="button button--outline" href="https://github.com/kazu1012/edixworks-aoki/tree/main/sato-clinic" target="_blank" rel="noopener">コードを見る（GitHub）<span class="visually-hidden">新しいタブで開きます</span></a>
-          </div>
-          <p class="note">※ 住所・電話番号・人物はすべて架空です。院内システムの管理画面は、医院のアカウントでのみ開けます。</p>
-        </div>
-      </article>
-
-      <div class="works-grid">
-        <article class="work">
-          <div class="work-visual work-visual--code" aria-hidden="true">
-            <pre><code><span class="c-key">public class</span> TodoApp {
-  <span class="c-com">// 追加・一覧・完了・削除</span>
-  <span class="c-key">void</span> add(String title) { … }
-}</code></pre>
-          </div>
-          <p class="tag">制作中</p>
-          <h3>Javaで作るTodoアプリ</h3>
-          <p>フレームワークを使わない素のJavaで、やることの追加・一覧・完了・削除ができるWebアプリを作っています。動かして確かめながら、一つずつ機能を増やしています。</p>
-          <ul class="chips"><li>Java 21</li><li>Git</li></ul>
-        </article>
-        <article class="work">
-          <img class="work-visual" src="./assets/work6.jpg" width="541" height="584" alt="以前のポートフォリオサイトのトップ画面" loading="lazy">
-          <p class="tag">Webサイト</p>
-          <h3>このポートフォリオサイト</h3>
-          <p>最初はFigmaでデザインし、HTML/CSSで作りました。採用ご担当の方に伝わることを第一に、文章と構成を作り直しています。</p>
-          <ul class="chips"><li>Figma</li><li>HTML</li><li>CSS</li></ul>
-        </article>
-      </div>
-
-      <div class="gallery">
-        <h3 class="gallery-title">デザインの練習作品</h3>
-        <ul class="gallery-list">
-          <li><img src="./assets/about-edited.png" width="240" height="240" alt="複数のスマートフォンを並べたUIデザイン" loading="lazy"></li>
-          <li><img src="./assets/work4.jpg" width="240" height="240" alt="紫色と白色のスマートフォンのグラフィック" loading="lazy"></li>
-          <li><img src="./assets/work3.jpg" width="240" height="240" alt="オレンジ色のスマートフォンのグラフィック" loading="lazy"></li>
-          <li><img src="./assets/work5.jpg" width="240" height="240" alt="海の壁紙のスマートフォン向けWebデザイン" loading="lazy"></li>
-          <li><img src="./assets/work2.jpg" width="240" height="240" alt="パソコン、タブレット、スマートフォンに表示したWebサイトのデザイン" loading="lazy"></li>
+      <div class="block-body">
+        <ul class="claims">
+          <li class="claim">
+            <h3>動くものを、作っています</h3>
+            <p>職業訓練の課題で、架空の医院のWebサイトと、スタッフが使う「院内システム」を作りました。予約・相談の受け付けから、お知らせの更新まで実際に動きます。</p>
+            <a class="link" href="#works">制作物を見る</a>
+          </li>
+          <li class="claim">
+            <h3>毎日、手を動かして学んでいます</h3>
+            <p>2026年9月から職業訓練校でWebアプリ・UI/UX・AIを学び、いまはJavaに取り組んでいます。授業の前に家で予習し、毎日の学習記録をつけています。</p>
+            <a class="link" href="#skills">スキルを見る</a>
+          </li>
+          <li class="claim">
+            <h3>記者の経験を、制作と開発に生かします</h3>
+            <p>相手の話を聞いて要点をつかむ。事実を確かめる。締め切りを守る。新聞社で身につけたことは、要件の聞き取りやテスト、チームでの仕事にそのまま生きると考えています。</p>
+            <a class="link" href="#profile">経歴を見る</a>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-heading">
-      <div class="section-heading">
-        <p class="section-label">SKILLS</p>
-        <h2 id="skills-heading">スキル</h2>
-        <p class="section-lead">できることと、学んでいる途中のことを、分けて書きました。</p>
+    <section class="block block--works" id="works" aria-labelledby="works-heading">
+      <div class="block-head">
+        <h2 id="works-heading">制作物</h2>
       </div>
-      <div class="skills">
-        <div class="skill-group">
+      <div class="block-body">
+        <article class="feature">
+          <a class="feature-shot" href="./sato-clinic/site/" aria-label="佐藤医院のサイトを開く">
+            <span class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>kazu1012.github.io/edixworks-aoki/sato-clinic/site/</span></span>
+            <img src="./assets/sato-clinic-top.jpg" width="1200" height="750" alt="佐藤医院のトップページ。医院の外観写真と「地域に根ざした医療」の見出し、診療時間の表" loading="lazy">
+          </a>
+          <div class="feature-text">
+            <p class="kind">Webサイト＋院内システム</p>
+            <h3>佐藤医院（架空の医院）</h3>
+            <p>職業訓練の課題として、架空の医院のWebサイトを、デザインから公開まで手がけました。サイトの裏側には、医院のスタッフがボタン操作だけで使える「院内システム」があります。</p>
+          </div>
+          <dl class="facts">
+            <div><dt>作ったもの</dt><dd>トップと下層ページのサイト、予約・相談のWebフォーム、院内システム（お知らせ・よくあるご質問の追加・編集・公開、届いた相談の対応状況とメモの管理）</dd></div>
+            <div><dt>工夫したこと</dt><dd>スタッフが「公開」にした内容だけがサイトに出る仕組み。通信がうまくいかないときも、もとの内容を表示してページが空にならないようにしました。動作は自動テストで確かめています。</dd></div>
+            <div><dt>使った技術</dt><dd><ul class="stack"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Apps Script</li><li>Googleスプレッドシート</li><li>Figma</li><li>GitHub Pages</li><li>自動テスト（Node.js・Playwright）</li></ul></dd></div>
+          </dl>
+          <div class="feature-actions">
+            <a class="btn" href="./sato-clinic/site/">サイトを見る</a>
+            <a class="btn btn--outline" href="https://github.com/kazu1012/edixworks-aoki/tree/main/sato-clinic" target="_blank" rel="noopener">コードを見る（GitHub）<span class="visually-hidden">新しいタブで開きます</span></a>
+          </div>
+          <p class="fine">住所・電話番号・人物はすべて架空です。院内システムの管理画面は、医院のアカウントでのみ開けます。</p>
+        </article>
+
+        <div class="others">
+          <article class="other">
+            <div class="other-visual other-visual--code" aria-hidden="true"><pre><code><span class="k">public class</span> TodoApp {
+  <span class="c">// 追加・一覧・完了・削除</span>
+  <span class="k">void</span> add(String title) { … }
+}</code></pre></div>
+            <div>
+              <p class="kind">制作中</p>
+              <h3>Javaで作るTodoアプリ</h3>
+              <p>フレームワークを使わない素のJavaで、やることの追加・一覧・完了・削除ができるWebアプリを作っています。動かして確かめながら、一つずつ機能を増やしています。</p>
+              <ul class="stack"><li>Java 21</li><li>Git</li></ul>
+            </div>
+          </article>
+          <article class="other">
+            <img class="other-visual" src="./assets/work6.jpg" width="541" height="584" alt="以前のポートフォリオサイトのトップ画面" loading="lazy">
+            <div>
+              <p class="kind">Webサイト</p>
+              <h3>このポートフォリオサイト</h3>
+              <p>最初はFigmaでデザインし、HTML/CSSで作りました。採用ご担当の方に伝わることを第一に、文章と構成を作り直しています。</p>
+              <ul class="stack"><li>Figma</li><li>HTML</li><li>CSS</li></ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery">
+          <h3>デザインの練習作品</h3>
+          <ul>
+            <li><img src="./assets/about-edited.png" width="240" height="240" alt="複数のスマートフォンを並べたUIデザイン" loading="lazy"></li>
+            <li><img src="./assets/work4.jpg" width="240" height="240" alt="紫色と白色のスマートフォンのグラフィック" loading="lazy"></li>
+            <li><img src="./assets/work3.jpg" width="240" height="240" alt="オレンジ色のスマートフォンのグラフィック" loading="lazy"></li>
+            <li><img src="./assets/work5.jpg" width="240" height="240" alt="海の壁紙のスマートフォン向けWebデザイン" loading="lazy"></li>
+            <li><img src="./assets/work2.jpg" width="240" height="240" alt="パソコン、タブレット、スマートフォンに表示したWebサイトのデザイン" loading="lazy"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-heading">
+      <div class="block-head">
+        <h2 id="skills-heading">スキル</h2>
+        <p>できることと、学んでいる途中のことを、分けて書きました。</p>
+      </div>
+      <div class="block-body skills">
+        <div class="skill">
           <h3>仕事で使ってきたこと</h3>
           <ul>
             <li><strong>取材・文章・編集</strong>新聞記者として。中学生向けのコラムも約4年間担当</li>
@@ -142,7 +148,7 @@
             <li><strong>Figmaでのデザイン〜Web実装</strong>前職での制作作業</li>
           </ul>
         </div>
-        <div class="skill-group">
+        <div class="skill">
           <h3>制作物で使ったこと</h3>
           <ul>
             <li><strong>HTML・CSS・JavaScript</strong>佐藤医院のサイト、このサイト</li>
@@ -152,56 +158,52 @@
             <li><strong>Git・GitHub</strong>SSHで接続し、コミットして公開</li>
           </ul>
         </div>
-        <div class="skill-group skill-group--learning">
+        <div class="skill">
           <h3>いま学んでいること</h3>
           <ul>
             <li><strong>Java</strong>職業訓練の授業と家での予習。Todoアプリを制作中</li>
             <li><strong>Webアプリの仕組み</strong>サーバーとブラウザのやりとり、データの保存</li>
           </ul>
         </div>
-        <div class="skill-group skill-group--ai">
+        <div class="skill skill--ai">
           <h3>AIとの付き合い方</h3>
           <p>Claude・ChatGPT・Codexなどを日常的に使っています。AIにコードを書かせたら、自分で読み、動かして確かめ、直す場所を指示します。任せきりにせず、説明できるところまで理解することを大切にしています。</p>
         </div>
       </div>
     </section>
 
-    <section class="section section--tint" id="profile" aria-labelledby="profile-heading">
-      <div class="section-heading">
-        <p class="section-label">PROFILE</p>
+    <section class="block" id="profile" aria-labelledby="profile-heading">
+      <div class="block-head">
         <h2 id="profile-heading">経歴</h2>
       </div>
-      <div class="profile">
-        <figure class="profile-photo">
+      <div class="block-body profile">
+        <figure class="portrait">
           <img src="./assets/about-aoki.png" width="1254" height="1254" alt="街路樹と柵を背景に座る、ジャケット姿の青木一英" loading="lazy">
         </figure>
-        <div class="profile-body">
+        <div class="profile-text">
           <p class="profile-name">青木 一英<span>Kazuhide Aoki</span></p>
           <p>高知新聞社で記者として働き、地方の支局勤務も経験しました。中学生に向けて、難しいことを分かりやすく伝えるコラムを書き続けたことは、私の宝物です。</p>
           <p>2026年に退職し、9月から職業訓練校で、WebデザインとUI/UX、プログラミング（Java）を学んでいます。</p>
-          <ol class="timeline">
-            <li><span class="timeline-date">〜2026年</span><span>高知新聞社　記者</span></li>
-            <li><span class="timeline-date">〜2026年3月</span><span>中学生向けコラム「小社会forティーンズ」を約4年間、2週間に1本のペースで執筆</span></li>
-            <li><span class="timeline-date">2026年9月</span><span>職業訓練校に入校（株式会社EDIX「AIスキルをゼロから学ぶWebアプリ・UI/UX・DXスキル養成科」）</span></li>
-            <li><span class="timeline-date">2027年3月</span><span>同 修了予定</span></li>
+          <ol class="history">
+            <li class="history-write"><span class="when">〜2026年</span><span>高知新聞社　記者</span></li>
+            <li class="history-write"><span class="when">〜2026年3月</span><span>中学生向けコラム「小社会forティーンズ」を約4年間、2週間に1本のペースで執筆</span></li>
+            <li class="history-code"><span class="when">2026年9月</span><span>職業訓練校に入校（株式会社EDIX「AIスキルをゼロから学ぶWebアプリ・UI/UX・DXスキル養成科」）</span></li>
+            <li class="history-code"><span class="when">2027年3月</span><span>同 修了予定</span></li>
           </ol>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer" id="contact">
-    <div class="footer-inner">
-      <p class="section-label">CONTACT</p>
+  <footer class="footer" id="contact">
+    <div class="footer-body">
       <h2>お気軽にご連絡ください</h2>
-      <p class="footer-message">面接・面談のご相談、制作物についてのご質問など、メールでお受けしています。</p>
-      <div class="footer-contact">
-        <a class="button button--light" href="mailto:kazuhide.aoki@gmail.com">kazuhide.aoki@gmail.com</a>
-        <a class="button button--ghost" href="https://github.com/kazu1012" target="_blank" rel="noopener">GitHub<span class="visually-hidden">（新しいタブで開きます）</span></a>
-      </div>
+      <p>面接・面談のご相談、制作物についてのご質問など、メールでお受けしています。</p>
+      <a class="mail" href="mailto:kazuhide.aoki@gmail.com">kazuhide.aoki@gmail.com</a>
+      <a class="footer-gh" href="https://github.com/kazu1012" target="_blank" rel="noopener">GitHub（kazu1012）<span class="visually-hidden">新しいタブで開きます</span></a>
     </div>
-    <div class="footer-bottom">
-      <a class="site-logo" href="#top">Kazuhide Aoki<span class="logo-dot">.</span></a>
+    <div class="footer-end">
+      <span>青木 一英</span>
       <small>© 2026 Kazuhide Aoki</small>
     </div>
   </footer>
