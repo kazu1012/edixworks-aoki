@@ -1,0 +1,1131 @@
+:root {
+  color-scheme: light;
+  --color-brand: #0f924a;
+  --color-brand-strong: #0b7a3e; /* 白文字の背景・白地の文字用（白と5.4:1） */
+  --color-heading: #08602f;
+  --color-text: #1f2b29;
+  --color-muted: #5a6966;
+  --color-line: #dcebe1;
+  --color-surface: #eef7f1;
+  --color-white: #fff;
+  --content-width: 75rem;
+  --page-gutter: 1.5rem;
+  --font-body: "BIZ UDPGothic", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-heading: "Noto Sans JP", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  --font-english: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-block-start: 1.5rem; }
+body { margin: 0; color: var(--color-text); background: #fff; font: 1.0625rem/1.8 var(--font-body); }
+body, h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+img { display: block; width: 100%; max-width: 100%; height: auto; }
+svg { display: block; width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+address { font-style: normal; }
+:focus-visible { outline: 3px solid var(--color-heading); outline-offset: 4px; }
+[hidden] { display: none !important; }
+.svg-definitions { display: none; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link { position: fixed; inset: 0 auto auto 1rem; z-index: 5; padding: .75rem 1rem; background: #fff; transform: translateY(-110%); }
+.skip-link:focus { transform: translateY(0); }
+.container { width: calc(100% - var(--page-gutter) * 2); max-width: var(--content-width); margin-inline: auto; }
+.section-title { color: var(--color-heading); font: 700 2rem/1.25 var(--font-heading); letter-spacing: 1.8px; overflow-wrap: anywhere; }
+.eyebrow { color: var(--color-heading); font: 700 .75rem/1.75 var(--font-english); letter-spacing: 2.64px; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: 2.75rem; max-width: 100%; padding: .5rem 1.3rem;
+  border: 1px solid var(--color-brand); border-radius: 1.5rem;
+  background: #fff; color: var(--color-heading); text-align: center;
+  font-size: 1rem; font-weight: 700; line-height: 1.35;
+}
+/* Keep foreground and background paired in every interaction state. */
+.button:is(:hover, :focus-visible) { background: var(--color-surface); color: var(--color-heading); }
+.button:active { background: #dcf0e3; color: #064a24; }
+.button:is(.header-tel, .telephone-button) { background: #0b7a3e; color: #fff; }
+.button:is(.header-tel, .telephone-button):is(:hover, :focus-visible) { background: #08602f; color: #fff; }
+.button:is(.header-tel, .telephone-button):active { background: #064a24; color: #fff; }
+.pending-link { cursor: default; }
+
+/* Full-width header; the navigation is shared by desktop and mobile. */
+.site-header { display: grid; grid-template-columns: 8.375rem minmax(0, 1fr) auto; gap: clamp(1rem, 3vw, 3rem); align-items: center; min-height: 3.75rem; padding: .625rem clamp(1.5rem, 3vw, 3.125rem) .625rem .625rem; }
+.brand { display: block; width: 100%; max-width: 8.375rem; }
+.brand img { aspect-ratio: 500 / 150; max-height: 2.5rem; object-fit: contain; }
+.primary-nav ul { display: flex; justify-content: space-between; align-items: center; gap: .625rem; }
+.primary-nav a { display: inline-flex; align-items: center; min-height: 2.5rem; font-size: 1rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.primary-nav a:hover, .footer-nav a:hover { text-decoration: underline; text-underline-offset: .3em; }
+.header-actions { display: flex; gap: .5rem; }
+.header-tel { min-height: 2.875rem; min-inline-size: 11rem; padding: .5rem 1.125rem; font-size: 1.125rem; font-weight: 700; letter-spacing: .45px; }
+.nav-toggle { display: none; }
+
+/* The supplied hero is a composite. Below 1180px its text is replaced by live HTML. */
+.hero { min-width: 0; }
+.hero-media { overflow: hidden; }
+.hero-media img { aspect-ratio: 3 / 1; object-fit: contain; }
+.hero-copy { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+.main-content > * { min-width: 0; }
+
+.hours { padding-block: 1.5625rem; }
+.hours-layout { display: grid; grid-template-columns: minmax(0, 673fr) minmax(0, 487fr); align-items: center; gap: 3.125rem; min-height: 21.875rem; }
+.hours-table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 1.5rem; }
+.hours-table col:first-child { width: 34%; }
+.hours-table th, .hours-table td { padding: .4rem .125rem; text-align: center; line-height: 1.35; }
+.hours-table thead { color: var(--color-muted); border-bottom: 2px solid var(--color-brand); }
+.hours-table thead th { font-size: 1.0625rem; height: 2.25rem; }
+.hours-table th:first-child { text-align: left; }
+.hours-table tbody tr { height: 3.375rem; border-bottom: 1px solid var(--color-line); }
+.hours-table tbody th { font-size: 1.0625rem; font-weight: 700; }
+.session-name { margin-right: .65rem; }
+.session-time { font-size: .9375rem; white-space: nowrap; }
+.hours-table td { color: var(--color-brand); font-size: 1.5rem; }
+.hours-table td.closed { color: #7d8a87; font-size: 1rem; }
+.table-legend { margin-top: .5rem; color: var(--color-muted); font-size: .875rem; line-height: 1.35; }
+.table-legend .legend-open { color: var(--color-brand); }
+.holiday-note { margin-top: .625rem; color: var(--color-muted); font-size: .875rem; line-height: 1.8; }
+.hours-contact { display: flex; flex-direction: column; justify-content: center; gap: 1rem; min-height: 21.875rem; padding: 1.5rem 1.75rem 2rem; border: 1px solid #c4e5cf; border-radius: 1rem; background: linear-gradient(166deg, #7fd39f 0 5%, #c6ebd2 5% 9%, transparent 9% 91%, #b8e4c6 91% 94%, #7fd39f 94%), linear-gradient(120deg, #fff, #eff9f2); }
+.hours-contact-row { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: .75rem; padding-bottom: .875rem; border-bottom: 1px solid #b2dbc0; }
+.hours-contact-row svg { width: 2rem; height: 2rem; color: #0f924a; }
+.hours-contact-row dt { color: var(--color-heading); font-weight: 700; font-size: 1rem; line-height: 1.5; }
+.hours-contact-row dd { font-size: 1rem; line-height: 1.55; }
+.telephone-button { min-height: 3rem; border: 0; gap: 1rem; font-size: 1.1875rem; }
+.hours-contact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .875rem; }
+.hours-contact-actions .button { padding-inline: .625rem; font-size: .9375rem; gap: .5rem; }
+
+.news { padding-block: 2rem; background: var(--color-surface); border-radius: .875rem; }
+.news-layout { display: grid; grid-template-columns: 11.9375rem minmax(0, 26.5rem) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.news-heading .button { margin-top: 2.0625rem; }
+.news-list { border-top: 2px solid var(--color-brand); }
+.news-list li { border-bottom: 1px solid var(--color-line); }
+.news-list a { display: flex; align-items: center; min-height: 3.625rem; padding-block: .625rem; font-size: 1.25rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.news-photo { border-radius: .875rem; aspect-ratio: 510 / 345; object-fit: cover; }
+
+.message { padding-block: 1.5625rem; }
+.message-panel { display: grid; grid-template-columns: minmax(0, 53fr) minmax(0, 47fr); overflow: hidden; border-radius: .875rem; background: linear-gradient(165deg, #c8c9c7, #d9dcde); }
+.message-photo { min-width: 0; min-height: 20.75rem; overflow: hidden; }
+.message-photo img { width: 100%; height: 100%; object-fit: cover; object-position: left center; }
+.message-body { min-width: 0; padding: 3.75rem 14.9% 3.5rem 4.1%; align-self: center; }
+.message-body .section-title { margin-block: .5rem .625rem; }
+.message-body > p:not(.eyebrow) { font-size: 1.0625rem; line-height: 1.8; }
+.message-actions { display: flex; justify-content: space-between; align-items: center; gap: .625rem; margin-top: .625rem; }
+.message-actions .button { flex: none; }
+.message-signature { font-size: 1.25rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+
+.medical { padding-bottom: 1.5625rem; }
+.medical-heading { display: grid; grid-template-columns: 8.375rem minmax(0, 1fr) auto; align-items: center; column-gap: 3.125rem; min-height: 4.1875rem; margin-bottom: 1.4375rem; }
+.medical-heading .section-title, .staff-heading .section-title { white-space: nowrap; }
+.medical-heading > .button { min-inline-size: 12.5625rem; }
+.medical-description { margin-left: 2.875rem; font-size: 1.0625rem; line-height: 1.8; }
+.medical-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.0625rem; }
+.medical-card { min-width: 0; min-height: 31.4375rem; padding: .75rem .75rem 1.375rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: #fff; }
+.medical-card-media { display: grid; }
+.medical-photo, .medical-icon { grid-area: 1 / 1; border-radius: .875rem; object-fit: contain; }
+.medical-photo { aspect-ratio: 4 / 3; }
+.medical-icon { width: 33.46%; align-self: end; margin-bottom: -.3125rem; }
+.medical-card-heading { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: baseline; text-align: left; gap: .625rem; margin-top: .6875rem; }
+.medical-number { color: var(--color-brand-strong); font-size: .875rem; font-weight: 700; letter-spacing: 1.92px; }
+.medical-card h3 { font-size: 1.25rem; line-height: 1.35; font-weight: 700; }
+.medical-card-body { margin: .75rem .75rem 0; padding-top: .625rem; border-top: 1px solid var(--color-line); font-size: 1.0625rem; line-height: 1.8; text-align: justify; overflow-wrap: anywhere; }
+
+.about { padding-block: 1.9375rem; background: var(--color-surface); border-radius: .875rem; }
+.about-layout { display: grid; grid-template-columns: minmax(0, 594fr) minmax(0, 595fr); gap: .6875rem; align-items: center; }
+.about-copy { min-width: 0; width: 100%; max-width: 32rem; }
+.about-copy .section-title { margin-top: .375rem; }
+.about-copy > p:not(.eyebrow) { max-width: 33.6875rem; margin-top: .5rem; text-align: justify; }
+.about-copy .button { display: flex; width: fit-content; margin: .5rem 0 0 auto; }
+.about-photo { border-radius: 1.125rem; aspect-ratio: 595 / 340; object-fit: contain; }
+
+.staff { padding-block: 1.5625rem; }
+.staff-heading { display: grid; grid-template-columns: 12.5625rem minmax(0, 1fr); gap: 9.375rem; align-items: center; min-height: 9.3125rem; padding: .75rem 1.5625rem 0; background: var(--color-surface); border-radius: .875rem; }
+.staff-heading .section-title { margin-top: .375rem; }
+.staff-intro { display: flex; flex-direction: column; align-items: flex-start; align-self: stretch; }
+.staff-intro-action { display: flex; flex: 1 0 auto; align-items: center; justify-content: flex-end; width: 100%; }
+.staff-card { min-width: 0; padding: 1.5625rem 1.4375rem; border: 1px solid var(--color-line); border-radius: 1.25rem; background: #fff; }
+.staff-director { display: grid; grid-template-columns: minmax(0, 435fr) minmax(0, 680fr); gap: 2.4375rem; padding: 1.5625rem 1.0625rem 1.8125rem 1.8125rem; }
+.staff-director > img { aspect-ratio: 435 / 230; object-fit: contain; border-radius: .875rem; }
+.staff-director h3 { display: flex; flex-wrap: wrap; gap: .625rem; font-size: 1.3125rem; line-height: 1.35; margin-bottom: 1.5rem; }
+.staff-details { font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
+.staff-details p + p { margin-top: .25rem; }
+.staff-details strong { color: var(--color-heading); font-weight: 700; }
+.staff-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; margin-top: 1.5625rem; }
+.staff-grid .staff-card { min-height: 28.625rem; }
+.staff-profile { display: grid; grid-template-columns: minmax(0, 175fr) minmax(0, 141fr); align-items: center; gap: 1.5625rem; margin-bottom: .875rem; }
+.staff-profile img { width: 100%; max-width: 10.9375rem; aspect-ratio: 175 / 140; object-fit: contain; border-radius: .875rem; }
+.staff-role { color: var(--color-heading); font-size: 1.0625rem; font-weight: 700; line-height: 1.35; }
+.staff-profile h3 { font-size: 1.385625rem; font-weight: 700; line-height: 1.35; letter-spacing: 1.33px; margin-top: .25rem; }
+.staff-grid .staff-details { font-size: 1.073125rem; }
+.staff-grid .staff-details p + p { margin-top: .375rem; }
+
+.faq { padding-block: 1.5625rem; background: var(--color-surface); }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 14.6875rem) minmax(0, 26.6875rem) minmax(0, 25.3125rem); align-items: center; justify-content: space-between; gap: 3.1875rem; min-height: 23.75rem; }
+.faq-heading { align-self: start; padding-top: 1.5625rem; }
+.faq-heading .section-title { margin-top: .375rem; white-space: nowrap; }
+.faq-heading .button { display: flex; width: fit-content; margin: .75rem 0 0 auto; }
+.faq-list { border-top: 2px solid var(--color-brand); }
+.faq-list a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); align-items: center; gap: .5rem; min-height: 3.5rem; padding-block: .625rem; border-bottom: 1px solid var(--color-line); font-size: 1.25rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.faq-mark { display: flex; justify-content: center; align-items: center; width: 1.75rem; min-height: 2.1875rem; background: var(--color-brand-strong); color: #fff; border-radius: .875rem; font: 700 .875rem/1 var(--font-english); }
+.faq-photo { width: 100%; aspect-ratio: 405 / 380; object-fit: contain; border-radius: 1.5rem; }
+
+.access { padding-block: 1.5625rem; }
+.access-panel { padding: 0 1.25rem 1.5625rem; border-radius: .875rem; background: var(--color-surface); }
+.access-heading { min-height: 4.125rem; }
+.access-heading .section-title { letter-spacing: 0; line-height: 1.4; }
+.access-grid { display: grid; grid-template-columns: minmax(0, 672fr) minmax(0, 400fr); align-items: start; gap: 2.3125rem; width: 100%; max-width: 69.3125rem; margin-inline: auto; }
+.map-placeholder, .map-embed { display: block; width: 100%; aspect-ratio: 2 / 1; border: 1px solid var(--color-line); background: #e5f0e8; }
+/* お問い合わせは画像ではなくHTMLの文字で表示する（拡大・読み上げ・翻訳に対応） */
+.contact-panel { min-width: 0; }
+.contact-content { display: flex; flex-direction: column; gap: .75rem; min-width: 0; padding: 1.5rem; background: #fff; border-radius: .875rem; }
+.contact-title { color: var(--color-heading); font-size: 1.5rem; font-weight: 700; line-height: 1.4; }
+.contact-description, .contact-fax { font-size: 1rem; }
+.contact-content a { display: flex; align-items: center; justify-content: center; min-height: 3rem; padding: .5rem; border: 1px solid var(--color-brand); border-radius: .5rem; color: var(--color-heading); font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-content a:is(:hover, :focus-visible) { background: var(--color-surface); }
+.contact-content .contact-phone { background: var(--color-brand-strong); color: #fff; }
+.contact-content .contact-phone:is(:hover, :focus-visible) { background: var(--color-heading); }
+.contact-address { display: grid; gap: .5rem; font-size: 1rem; }
+
+.site-footer { padding-block: .625rem; background: #e8f5ec; color: #08602f; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+.footer-name { font: 700 1.5625rem/1.3 var(--font-english); letter-spacing: 2px; }
+.footer-nav { flex: 1; max-width: 59rem; }
+.footer-nav ul { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.footer-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-top: .25rem; border-top: 1px solid rgb(8 96 47 / 20%); padding-top: .375rem; }
+.footer-bottom address { font-size: 1.125rem; line-height: 1.5; }
+.footer-bottom small { font-size: .71875rem; line-height: 1.75; white-space: nowrap; }
+
+/* Show the supplied wide image continuously; cover its baked-in copy with
+   an opaque reading surface before rendering the accessible HTML copy. */
+@media (min-width: 73.8125rem) { /* 1181px 以上（73.7501rem だと 1180px でも一致してしまうため修正。2026-11） */
+  .message-panel { background: #f4f5f4; min-height: 20.75rem; }
+  .message-photo { grid-area: 1 / 1 / 2 / -1; min-height: 0; }
+  .message-photo img { aspect-ratio: 1200 / 332; }
+  .message-panel::after {
+    content: ""; grid-area: 1 / 1 / 2 / -1; z-index: 0; pointer-events: none;
+    background: linear-gradient(90deg, transparent 38%, rgb(244 245 244 / 88%) 49%, #f4f5f4 53%, #fff 100%);
+  }
+  .message-body { grid-area: 1 / 2; z-index: 1; padding: 2rem 1.5rem; }
+}
+
+/* Reflow the existing design; no new content or visual theme is introduced. */
+@media (max-width: 73.75rem) {
+  .site-header { grid-template-columns: 8.375rem minmax(0, 1fr) auto; gap: 1rem; padding: .75rem 1.5rem; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .brand { display: flex; align-items: center; min-height: 3rem; }
+  .js .nav-toggle { display: inline-flex; justify-content: center; align-items: center; gap: .5rem; grid-column: 3; grid-row: 1; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--color-brand); border-radius: .5rem; color: var(--color-heading); background: #fff; font-size: 1rem; }
+  .nav-toggle svg { width: 1.25rem; height: 1.25rem; }
+  .header-actions { grid-column: 2; grid-row: 1; justify-content: flex-end; flex-wrap: wrap; }
+  .header-actions .button { min-height: 2.75rem; }
+  .header-reservation { display: inline-flex; }
+  .primary-nav { grid-column: 1 / -1; }
+  .js .primary-nav:not(.is-open) { display: none; }
+  .primary-nav.is-open { display: block; }
+  .primary-nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .125rem .75rem; padding-top: .5rem; border-top: 1px solid var(--color-line); }
+  .primary-nav a { display: flex; min-height: 3rem; white-space: normal; }
+  .hero { display: flex; flex-direction: column; }
+  /* 画像の下端（木の根）を基準に固定し、狭い画面では上方向へ高さを取って見せる。
+     --hero-ratio：枠の縦横比（3 / 2 で画像の高さ全部が入る）
+     --hero-focus-x：横のどこを見せるか（100% = 右端寄せ。左の焼き込み文字を避けるため） */
+  .hero-media { aspect-ratio: var(--hero-ratio, 3 / 2); }
+  .hero-media img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--hero-focus-x, 100%) 100%; }
+  .hero-copy { position: static; width: calc(100% - var(--page-gutter) * 2); height: auto; overflow: visible; clip: auto; padding-block: 1.5rem; color: var(--color-heading); }
+  .hero-copy h1 { font: 700 clamp(1.75rem, 4vw, 2.5rem)/1.4 var(--font-heading); }
+  .hero-clinic { font-weight: 700; }
+  .hero-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: .75rem; font-size: 1rem; }
+  .hero-facts dt { font-weight: 700; }
+  .hours-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; }
+  .session-name { display: block; margin: 0; }
+  .hours-contact { min-height: 0; padding: 1.5rem 1rem; gap: .875rem; }
+  .hours-contact-row { grid-template-columns: 1.75rem minmax(0, 1fr); gap: .5rem; }
+  .hours-contact-row svg { width: 1.5rem; height: 1.5rem; }
+  .hours-contact-actions { gap: .5rem; }
+  .hours-contact-actions .button { gap: .25rem; padding-inline: .375rem; }
+  .telephone-button { gap: .5rem; font-size: 1rem; }
+  .news-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; }
+  .news-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .news-heading .button { margin: 0; }
+  .news-photo { align-self: center; }
+  .news-list a { font-size: 1.125rem; }
+  .message-body { padding: 1.5rem; }
+  .message-actions { flex-wrap: wrap; gap: .75rem; }
+  .message-signature { font-size: 1.0625rem; white-space: normal; }
+  .medical-heading { grid-template-columns: minmax(0, 1fr) auto; gap: .75rem 1.5rem; }
+  .medical-description { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .medical-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .medical-card { min-height: 0; padding: 1rem; }
+  .medical-card-body { margin-inline: 0; }
+  .medical-icon { width: 5.4375rem; max-width: 34%; }
+  .about-layout { gap: 1.5rem; }
+  .staff-heading { gap: 1.5rem; padding: 1rem 1.5rem 0; grid-template-columns: 12.5625rem minmax(0, 1fr); }
+  .staff-heading > div:first-child { padding-bottom: 1rem; }
+  .staff-intro::before { content: ""; flex: 1; }
+  .staff-intro-action { padding-block: .75rem; }
+  .staff-director { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; padding: 1.5rem; align-items: start; }
+  .staff-director h3 { margin-bottom: .75rem; }
+  .staff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .staff-grid .staff-card { min-height: 0; }
+  .staff-profile { gap: 1rem; }
+  .faq-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem; min-height: 0; }
+  .faq-heading { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0; }
+  .faq-heading .button { margin: 0; }
+  .faq-list a { font-size: 1.125rem; }
+  .access-grid { gap: 1.5rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .footer-top { align-items: start; }
+  .footer-nav ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-bottom address a { display: inline-flex; align-items: center; min-height: 3rem; }
+}
+
+@media (max-width: 53.75rem) {
+  .hours-layout, .about-layout, .message-panel { grid-template-columns: minmax(0, 1fr); }
+  .hours-layout { gap: 1.5rem; }
+  .session-name { display: inline; margin-right: .35rem; }
+  .hours-contact { padding: 1.5rem; }
+  .hours-contact-row dd { font-size: 1.0625rem; }
+  .hours-contact-actions .button { min-height: 3rem; font-size: 1rem; }
+  .telephone-button { font-size: 1.125rem; }
+  .message-photo { min-height: 0; aspect-ratio: 600 / 332; }
+  .message-photo img { aspect-ratio: 600 / 332; object-fit: cover; object-position: left; }
+  .message-body { padding: 1.5rem; }
+  .message-actions { justify-content: flex-start; gap: 1rem; }
+  .about-copy .button { margin-top: 1rem; }
+  .about-photo { width: 100%; max-width: 37.1875rem; margin-inline: auto; }
+  .staff-heading { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+  .staff-heading > div:first-child { padding-bottom: 0; }
+  .staff-director { grid-template-columns: minmax(0, 1fr); }
+  .staff-director > img { max-width: 27.1875rem; }
+  .staff-grid .staff-card { padding: 1.25rem; }
+  .staff-profile { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+  .access-grid { grid-template-columns: minmax(0, 1fr); }
+  .map-placeholder, .map-embed { max-width: 42rem; margin-inline: auto; }
+  .contact-content { padding: 1.5rem; }
+  .footer-bottom { align-items: flex-start; }
+}
+
+@media (max-width: 37.5rem) {
+  :root { --page-gutter: 1.25rem; }
+  html { scroll-padding-block-start: 1rem; }
+  body { font-size: 1rem; }
+  .section-title { font-size: 1.75rem; line-height: 1.4; letter-spacing: 1px; }
+  .button { min-height: 3rem; padding: .625rem 1rem; }
+  .site-header { grid-template-columns: minmax(0, 1fr) auto; padding: .75rem 1.25rem; gap: .75rem; }
+  .brand { grid-column: 1; grid-row: 1; }
+  .js .nav-toggle { grid-column: 2; grid-row: 1; min-height: 3rem; }
+  .header-actions { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: .75rem; }
+  .header-actions .button { min-height: 3rem; }
+  .header-tel { min-inline-size: 0; }
+  .primary-nav { grid-row: 3; }
+  .primary-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-copy { padding-block: 1.25rem; }
+  .hero-copy h1 { font-size: 1.75rem; }
+  .hero-facts { display: grid; gap: .5rem; font-size: 1rem; }
+  .hero-facts > div { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .hours, .message, .staff, .access { padding-block: 1.5rem; }
+  .hours-layout { min-height: 0; }
+  .hours-table { margin-top: 1rem; }
+  .hours-table col:first-child { width: 6.625rem; }
+  .hours-table th, .hours-table td { padding-inline: .0625rem; }
+  .hours-table thead th { font-size: .9375rem; }
+  .hours-table tbody th { font-size: .9375rem; }
+  .session-name { display: block; margin: 0; }
+  .session-time { font-size: .875rem; }
+  .hours-table td { font-size: 1.25rem; }
+  .hours-table td.closed { font-size: .9375rem; }
+  .holiday-note { font-size: .9375rem; }
+  .hours-contact { padding: 1.25rem 1rem; }
+  .hours-contact-row dd { font-size: 1rem; }
+  .hours-contact-actions { grid-template-columns: minmax(0, 1fr); gap: .625rem; }
+  .telephone-button { font-size: 1rem; gap: .5rem; }
+  .news { padding-block: 1.5rem; border-radius: .875rem; }
+  .news-layout { grid-template-columns: minmax(0, 1fr); }
+  .news-heading { flex-wrap: wrap; align-items: flex-end; }
+  .news-heading .button { padding-inline: .875rem; }
+  .news-list a { min-height: 3.5rem; font-size: 1.0625rem; }
+  .news-photo { width: 100%; max-width: 31.875rem; }
+  .medical { padding-block: 1.5rem; }
+  .medical-heading { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-bottom: 1.25rem; }
+  .medical-heading .button { grid-row: 3; justify-self: start; }
+  .medical-description { font-size: 1rem; }
+  .medical-grid, .staff-grid { grid-template-columns: minmax(0, 1fr); }
+  .medical-card h3 { font-size: 1.25rem; }
+  .medical-card-body { font-size: 1rem; }
+  .about { padding-block: 1.5rem; }
+  .about-copy > p:not(.eyebrow) { text-align: left; }
+  .message-body > p:not(.eyebrow) { font-size: 1rem; }
+  .message-actions { align-items: flex-start; flex-direction: column; }
+  .message-signature { font-size: 1.0625rem; }
+  .staff-heading { padding: 1.25rem 1.25rem 0; }
+  .staff-intro-action { padding-block: 1.125rem; }
+  .staff-director { padding: 1.25rem; gap: 1rem; }
+  .staff-director h3 { font-size: 1.25rem; }
+  .staff-details, .staff-grid .staff-details { font-size: 1rem; }
+  .staff-grid .staff-details p + p { margin-top: .75rem; }
+  .staff-profile { grid-template-columns: minmax(0, 175fr) minmax(0, 141fr); }
+  .staff-profile h3 { font-size: 1.25rem; letter-spacing: .5px; }
+  .staff-role { font-size: 1rem; }
+  .faq { padding-block: 1.5rem; }
+  .faq-layout { grid-template-columns: minmax(0, 1fr); }
+  .faq-heading { flex-wrap: wrap; gap: 1rem; }
+  .faq-heading .section-title { white-space: normal; }
+  .faq-list a { min-height: 3.5rem; font-size: 1.0625rem; }
+  .faq-photo { width: 100%; max-width: 25.3125rem; margin-inline: auto; }
+  .access-panel { padding: 1.25rem; }
+  .access-heading { min-height: 0; margin-bottom: 1rem; }
+  .access-grid { gap: 1rem; }
+  .map-embed { aspect-ratio: 4 / 3; }
+  .contact-content { padding: 1rem; }
+  .contact-content a { min-height: 3rem; font-size: 1rem; }
+  .contact-address { overflow-wrap: anywhere; }
+  .site-footer { padding-block: 1.5rem; }
+  .footer-top, .footer-bottom { flex-direction: column; align-items: stretch; gap: 1rem; }
+  .footer-nav { width: 100%; }
+  .footer-nav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem .75rem; }
+  .footer-nav a { min-height: 3rem; }
+  .footer-bottom { margin-top: 1rem; padding-top: 1rem; }
+  .footer-bottom address { font-size: 1rem; }
+  .footer-bottom small { font-size: .8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- 2026-11 修正分（README の「変更点」参照） ---------- */
+/* 診療時間欄・アクセス欄から「診療時間・所在地」ページへ */
+.hours-detail-link { margin-top: 1.25rem; }
+.access-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1rem; }
+/* お知らせの日付（js/news-data.js で date を入れたときだけ表示） */
+.news-link-date { flex: none; inline-size: 8rem; margin-right: 1.25rem; color: var(--color-muted); font-size: .9375rem; font-weight: 400; }
+
+/* フッターの住所と電話番号：それぞれ途中で改行せず、入りきらないときは住所のあとで改行（2026-11） */
+.footer-bottom address { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25em; }
+.footer-address, .footer-tel { white-space: nowrap; }
+
+/* 架空の医院であることを知らせる帯（全ページ共通・ヘッダーの上。2026-11） */
+.site-notice {
+  padding: .375rem .75rem; background: #e3f3e8; color: #08602f;
+  font-size: .75rem; line-height: 1.5; text-align: center;
+  white-space: nowrap; /* <br class="sp-br"> の位置のほかでは改行しない */
+}
+.sp-br { display: none; }
+@media (max-width: 37.5rem) {          /* 今のスマホの切り替え幅（600px）と同じ */
+  .site-notice { font-size: .6875rem; } /* 11px */
+  .sp-br { display: inline; }
+}
+@media (max-width: 22.4375rem) {       /* 360px 未満（359px 以下） */
+  .site-notice { font-size: .625rem; }  /* 10px：320px でも2行に収める */
+}
+
+/* 院長挨拶：「院長挨拶の全文へ」ボタンと署名を右揃え（全幅共通。2026-11） */
+.message-actions { justify-content: flex-end; flex-wrap: wrap; }
+.message-signature { text-align: right; }
+@media (max-width: 37.5rem) {
+  .message-actions { align-items: flex-end; }
+  .message-signature { width: 100%; }
+  .message-signature-role, .message-signature-name { display: block; white-space: nowrap; }
+  .message-signature-space { display: none; }
+}
+
+/* ロゴ：画面幅が変わっても今の大きさ（134×40px）より小さくしない（2026-11） */
+.brand { min-width: 8.375rem; }
+.brand img { min-width: 8.375rem; min-height: 2.5rem; }
+
+/* =========================================================
+   トップのメインビジュアル下の見出し（タブレット・スマホだけ。2026-11）
+   ・デスクトップ（1181px 以上）は画像の焼き込み文字を見せ、HTML の見出しは読み上げ用に隠しているため、見た目は変えない
+   ・「Sato Clinic」はデスクトップでは非表示（読み上げも「佐藤医院」のまま）
+   ========================================================= */
+.hero-clinic-en { display: none; }
+@media (max-width: 73.75rem) {
+  /* 病院名：「佐藤医院」を隠し「Sato Clinic」を表示（文字サイズ・太さ・色・余白は .hero-clinic のまま） */
+  .hero-clinic-ja { display: none; }
+  .hero-clinic-en { display: inline; }
+  /* 見出し：約5px大きく（33〜45px）・黒。ページ内で一番大きな文字にする */
+  .hero-copy h1 { font-size: clamp(2.0625rem, calc(4vw + .3125rem), 2.8125rem); color: #000; }
+  /* 折り返すときは「地域に」と「根ざした医療」の間でだけ改行する */
+  .hero-title-part { display: inline-block; }
+}
+@media (max-width: 37.5rem) {
+  .hero-copy h1 { font-size: 2.0625rem; } /* 33px */
+}
+
+/* 院長挨拶：タブレット・スマホもデスクトップと同じ白ベースの背景にする（2026-11） */
+@media (max-width: 73.75rem) {
+  .message-panel { background: linear-gradient(90deg, #f4f5f4, #fff); }
+}
+@media (max-width: 53.75rem) {
+  .message-panel { background: linear-gradient(180deg, #f4f5f4, #fff); }
+}
+
+/* ==========================================================================
+   タブレット・スマホのファーストビュー改修（2026-11）
+   対象：1180px（73.75rem）以下のみ。デスクトップ版（1181px 以上）は変更しない。
+   ========================================================================== */
+:root {
+  --icon-phone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3 3 5c-1 6 10 17 16 16l2-2-5-5-3 2-5-5 2-3Z'/%3E%3C/svg%3E");
+  --icon-phone-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3 3 5c-1 6 10 17 16 16l2-2-5-5-3 2-5-5 2-3Z'/%3E%3C/svg%3E");
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 5 7 7-7 7'/%3E%3C/svg%3E");
+}
+
+@media (max-width: 73.75rem) {
+  /* 1. メニューボタン：枠線をやめ、薄い緑の角丸にアイコンと文字を縦に並べる */
+  .js .nav-toggle { flex-direction: column; gap: .1875rem; width: 3.5rem; min-height: 3.25rem; padding: .375rem .25rem; border: 0; border-radius: .875rem; background: var(--color-surface); font-size: .6875rem; font-weight: 700; letter-spacing: .04em; line-height: 1; }
+  .nav-toggle svg { width: 1.5rem; height: 1.5rem; }
+
+  /* 2. ヘッダーの電話ボタンに受話器アイコンを付ける */
+  .header-tel::before { content: ""; width: 1.125rem; height: 1.125rem; flex: none; background: currentColor; -webkit-mask: var(--icon-phone) center / contain no-repeat; mask: var(--icon-phone) center / contain no-repeat; }
+
+  /* 3. 見出しまわり：余白と行間を詰める */
+  .hero-copy { padding-block: 1.25rem 1.5rem; }
+  .hero-clinic { display: flex; align-items: center; gap: .625rem; font-family: var(--font-english); letter-spacing: .18em; line-height: 1.4; }
+  .hero-clinic::before { content: ""; width: 1.75rem; height: 2px; border-radius: 1px; background: var(--color-brand); }
+  .hero-copy h1 { margin-top: 0; line-height: 1.25; }
+
+  /* 4. 電話番号・休診日・最寄駅：薄い緑の角丸カード */
+  .hero-facts { display: grid; gap: 0; margin-top: .75rem; padding: .75rem .75rem .125rem; border-radius: .875rem; background: var(--color-surface); font-size: 1rem; line-height: 1.5; }
+  .hero-facts > div { display: grid; grid-template-columns: 4.75em minmax(0, 1fr); align-items: baseline; gap: .5rem; padding: .5625rem .25rem; }
+  .hero-facts > div + div { border-top: 1px solid #cfe3d6; }
+  .hero-facts dt { font-size: .8125rem; letter-spacing: .06em; color: var(--color-heading); }
+  .hero-facts dd { margin: 0; font-weight: 700; color: var(--color-text); }
+
+  /* 5. 電話番号の行：押せるとわかる白い行（行全体が電話リンク） */
+  .hero-facts > .hero-fact-tel { position: relative; grid-template-columns: 2.75rem minmax(0, 1fr) 1.25rem; grid-template-rows: auto auto; column-gap: .75rem; row-gap: 0; align-items: center; padding: .625rem .75rem; border: 1px solid #b9dcc5; border-radius: .75rem; background: #fff; box-shadow: 0 2px 8px rgb(8 96 47 / 10%); }
+  .hero-fact-tel::before { content: ""; grid-column: 1; grid-row: 1 / span 2; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #0b7a3e var(--icon-phone-white) center / 1.25rem no-repeat; }
+  .hero-fact-tel::after { content: ""; grid-column: 3; grid-row: 1 / span 2; width: 1.25rem; height: 1.25rem; background: var(--color-brand); -webkit-mask: var(--icon-chevron) center / contain no-repeat; mask: var(--icon-chevron) center / contain no-repeat; }
+  .hero-fact-tel dt { grid-column: 2; grid-row: 1; font-size: .75rem; line-height: 1.4; }
+  .hero-fact-tel dd { grid-column: 2; grid-row: 2; line-height: 1.3; }
+  .hero-tel-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: .125rem .625rem; color: var(--color-heading); text-decoration: none; }
+  .hero-tel-link::after { content: ""; position: absolute; inset: 0; border-radius: .75rem; } /* 行全体を押せる範囲にする */
+  .hero-tel-link:focus-visible { outline: none; }
+  .hero-fact-tel:has(.hero-tel-link:focus-visible) { outline: 3px solid var(--color-heading); outline-offset: 2px; }
+  .hero-fact-tel:active { background: var(--color-surface); }
+  .hero-tel-number { font-size: 1.375rem; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .hero-tel-hint { font-size: .75rem; font-weight: 700; color: var(--color-muted); }
+  .hero-facts > .hero-fact-tel + div { border-top: 0; }
+}
+
+/* タブレット（601〜1180px）：見出しを左、カードを右に並べる */
+@media (min-width: 37.5625rem) and (max-width: 73.75rem) {
+  .hero-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); column-gap: 2rem; align-items: center; }
+  .hero-clinic { grid-column: 1; grid-row: 1; align-self: end; }
+  .hero-copy h1 { grid-column: 1; grid-row: 2; align-self: start; }
+  .hero-facts { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+}
+
+/* スマホ（600px 以下）：電話・予約ボタンを画面の下に固定する */
+@media (max-width: 37.5rem) {
+  html { scroll-padding-block-end: 5rem; }
+  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  .site-header { padding-block: .5rem; }
+  .header-actions { position: fixed; inset: auto 0 0 0; z-index: 10; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: .5rem; padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--color-line); background: rgb(255 255 255 / 94%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 -6px 20px rgb(8 96 47 / 10%); }
+  .header-actions .button { padding-inline: .75rem; white-space: nowrap; }
+}
+
+/* 360px 未満：固定バーと電話番号の行を1行に収める */
+@media (max-width: 22.4375rem) {
+  .header-actions { gap: .375rem; padding-inline: .5rem; }
+  .header-actions .button { gap: .375rem; padding-inline: .5rem; }
+  .header-actions .header-tel { font-size: 1rem; letter-spacing: 0; }
+  .header-actions .header-reservation { font-size: .875rem; }
+  .hero-facts > .hero-fact-tel { grid-template-columns: 2.5rem minmax(0, 1fr) 1rem; column-gap: .5rem; padding-inline: .625rem; }
+  .hero-fact-tel::before { width: 2.5rem; height: 2.5rem; }
+  .hero-fact-tel::after { width: 1rem; height: 1rem; }
+  .hero-tel-number { font-size: 1.1875rem; letter-spacing: 0; }
+}
+
+@media print { .header-actions { position: static; } }
+
+/* 電話番号の行：右端の「＞」（mask を使うため手前に描かれる）の上も押せるよう、押せる範囲を前面に出す（2026-11） */
+@media (max-width: 73.75rem) {
+  .hero-tel-link::after { z-index: 1; inset: -1px; } /* -1px：行の枠線（1px）の上も押せる範囲に含める */
+}
+
+/* ファーストビュー改修の調整（2026-11）
+   1. タブレットの横並び：見出しをカードの上端にそろえ、写真との間を広げない
+   2. 横並びは 768px 以上だけ。601〜767px は見出しが3行に折り返すため、スマホと同じ縦並びにする
+   3. スマホ：文字を入力している間は固定バーを隠し、入力欄に重ならないようにする */
+@media (min-width: 37.5625rem) and (max-width: 73.75rem) {
+  .hero-copy { grid-template-rows: auto 1fr; align-items: start; }
+  .hero-clinic { align-self: start; }
+}
+@media (min-width: 37.5625rem) and (max-width: 47.9375rem) {
+  .hero-copy { display: block; }
+  .hero-facts { margin-top: .75rem; }
+}
+@media (max-width: 37.5rem) {
+  body:has(:is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="hidden"]), textarea, select):focus) .header-actions { display: none; }
+}
+
+/* 見出しの下の英語コピー「Care rooted in our community」（タブレット・スマホだけ。2026-11）
+   デスクトップ版は画像に焼き込む予定のため、画像を差し替えるまでは読み上げも含めて隠す */
+.hero-tagline { display: none; }
+@media (max-width: 73.75rem) {
+  .hero-tagline { display: block; margin-top: .25rem; color: var(--color-heading); font: 700 .9375rem/1.5 var(--font-english); letter-spacing: .06em; }
+}
+@media (min-width: 48rem) and (max-width: 73.75rem) {
+  .hero-copy { grid-template-rows: auto auto 1fr; }
+  .hero-tagline { grid-column: 1; grid-row: 3; align-self: start; }
+  .hero-facts { grid-row: 1 / span 3; }
+}
+
+/* 英語コピー：見出しに近づけ、見出しの右端にそろえて右寄せ */
+@media (max-width: 73.75rem) {
+  .hero-heading { width: fit-content; max-width: 100%; } /* 囲みの幅を見出しの幅に合わせる */
+  .hero-tagline { margin-top: -.125rem; line-height: 1.3; text-align: right; }
+}
+/* 見出しとカードの横並び（768〜1180px）：囲みを左、カードを右に置く */
+@media (min-width: 48rem) and (max-width: 73.75rem) {
+  .hero-copy { grid-template-rows: auto; }
+  .hero-heading { grid-column: 1; grid-row: 1; }
+  .hero-facts { grid-row: 1; }
+}
+/* 「Sato Clinic」の前の線と対になるよう、英語コピーの後ろに同じ線を置く */
+@media (max-width: 73.75rem) {
+  .hero-tagline { display: flex; justify-content: flex-end; align-items: center; gap: .625rem; }
+  .hero-tagline::after { content: ""; flex: none; width: 1.75rem; height: 2px; border-radius: 1px; background: var(--color-brand); }
+}
+/* 英語コピーの幅の調整（2026-11）
+   600px 以下：見出し（33px・1行）より英語コピーの方が約10px長く、右端がそろわないため字間を詰める
+   360px 未満：画面に1行で収まらないため、字間を0にして文字を少し小さくする */
+@media (max-width: 37.5rem) {
+  .hero-tagline { letter-spacing: .02em; }
+}
+@media (max-width: 22.4375rem) {
+  .hero-tagline { font-size: .875rem; letter-spacing: 0; }
+}
+
+/* タブレットの横並び（768〜1180px）：見出しの左下にできる空きをなくす（2026-11）
+   電話番号の行だけを見出しの横に置き、休診日・最寄駅はその下の薄い緑の帯にまとめる */
+@supports (grid-template-columns: subgrid) {
+  @media (min-width: 48rem) and (max-width: 73.75rem) {
+    .hero-copy { grid-template-rows: auto auto; row-gap: .75rem; align-items: center; }
+    .hero-facts { grid-column: 1 / -1; grid-row: 1 / span 2; grid-template-columns: subgrid; grid-template-rows: subgrid; gap: normal; align-items: center; margin-top: 0; padding: 0; border-radius: 0; background: none; pointer-events: none; }
+    .hero-facts > * { pointer-events: auto; }
+    .hero-facts::before { content: ""; grid-column: 1 / -1; grid-row: 2; align-self: stretch; border-radius: .875rem; background: var(--color-surface); }
+    .hero-facts > .hero-fact-tel { grid-column: 2; grid-row: 1; }
+    .hero-facts > div:not(.hero-fact-tel) { grid-row: 2; padding: .625rem 1rem; border-top: 0; }
+    .hero-facts > .hero-fact-tel + div { grid-column: 1; }
+    .hero-facts > .hero-fact-tel + div + div { grid-column: 2; }
+  }
+}
+
+/* 電話番号の行：とても狭い画面（299px 以下）では、番号を下の段に回して横にはみ出さないようにする（2026-11） */
+@media (max-width: 18.6875rem) {
+  .hero-facts > .hero-fact-tel { grid-template-columns: 2.25rem minmax(0, 1fr) 1rem; grid-template-rows: auto auto; column-gap: .5rem; row-gap: .375rem; align-items: center; }
+  .hero-fact-tel::before { grid-row: 1; width: 2.25rem; height: 2.25rem; background-size: 1rem; }
+  .hero-fact-tel::after { grid-row: 1; }
+  .hero-fact-tel dt { grid-row: 1; }
+  .hero-fact-tel dd { grid-column: 1 / -1; grid-row: 2; }
+  .hero-tel-number { white-space: normal; font-size: clamp(1rem, 7.5vw, 1.1875rem); }
+}
+@media (max-width: 18.6875rem) {
+  /* 休診日・最寄駅も、項目名の下に内容を置く */
+  .hero-facts > div:not(.hero-fact-tel) { grid-template-columns: minmax(0, 1fr); gap: .125rem; }
+}
+/* 300px 以上では、番号の <wbr> で折り返さないようにする（white-space: nowrap でも Chrome は <wbr> で折り返すため） */
+@media (min-width: 18.75rem) {
+  .hero-tel-number wbr { display: none; }
+}
+
+/* ロゴを1.3倍にする（134×40px → 174×52px。全幅・全ページ。2026-11） */
+.site-header { grid-template-columns: 10.875rem minmax(0, 1fr) auto; }
+.brand { max-width: 10.875rem; min-width: 10.875rem; }
+.brand img { max-height: 3.25rem; min-width: 10.875rem; min-height: 3.25rem; }
+@media (max-width: 73.75rem) {
+  .site-header { grid-template-columns: 10.875rem minmax(0, 1fr) auto; }
+}
+@media (max-width: 37.5rem) {
+  .site-header { grid-template-columns: minmax(0, 1fr) auto; }
+}
+
+/* デスクトップの狭い幅（1181〜1279px）：ボタンを狭くして、メニューの項目の間を広げる */
+@media (min-width: 73.8125rem) and (max-width: 79.9375rem) {
+  .header-actions .header-tel { min-inline-size: 0; padding-inline: .875rem; font-size: 1.0625rem; letter-spacing: .02em; }
+  .header-actions .header-reservation { padding-inline: .875rem; }
+}
+/* デスクトップの狭い幅（1181〜1279px）：ヘッダーの列の間隔を、1181px で 20px、1279px で元の値（画面幅の3%）になるよう少しずつ広げる。
+   1181px 付近でメニューの項目の間を約15px確保し、1280px との境目で間隔が急に変わらないようにする（2026-11） */
+@media (min-width: 73.8125rem) and (max-width: 79.9375rem) {
+  .site-header { column-gap: clamp(1.25rem, calc(1.25rem + (100vw - 73.8125rem) * .1874), 3vw); }
+}
+
+/* ===== 色の統一（全版・全ページ。2026-11） ===== */
+/* 1. ページの地を、ごく薄いグレーにする（真っ白のまぶしさを抑える）。ヘッダーは今までどおり白 */
+:root { --color-page: #f6f7f6; }
+body { background: var(--color-page); }
+.site-header { background: #fff; }
+
+/* 2. トップ「診療内容」：薄い緑の帯にする。カードは白のまま */
+.medical { padding-top: 2rem; padding-bottom: 2rem; background: var(--color-surface); }
+
+/* 3. トップ「スタッフ紹介」：薄い緑の帯にする。カードは白のまま。
+      見出しの囲みは帯と同じ色になるので外し、見出しの左端をカードの左端にそろえる */
+.staff { padding-top: 2rem; padding-bottom: 2rem; background: var(--color-surface); }
+.staff-heading { padding-left: 0; padding-right: 0; background: transparent; }
+
+/* 4. 下層「診療内容」ページ：カードの一覧を、薄い緑の角丸の面にのせる */
+.page-body .medical-index { padding: 1.5rem; border-radius: 1.25rem; background: var(--color-surface); }
+
+@media (max-width: 37.5rem) {
+  .medical, .staff { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+  .page-body .medical-index { margin-inline: calc(var(--page-gutter) * -.5); padding: 1rem .75rem; }
+}
+
+/* 5. 緑の帯が4つ続かないよう、トップ「当院について」「よくあるご質問」の帯の色を外す（ページの地の色になる） */
+.about, .faq { background: transparent; }
+
+/* 6. 緑の面の上の白いカードに、ごく弱い影をつける（輪郭をはっきりさせる） */
+.medical-card, .staff-card, .medical-entry, .staff-page-card, .policy-list {
+  box-shadow: 0 1px 2px rgb(8 96 47 / 4%), 0 6px 18px rgb(8 96 47 / 6%);
+}
+
+/* 7. 下層ページの最後が緑の帯のとき（「当院について」ページ）、緑のフッターとくっつかないよう、間にページの地の色をはさむ */
+main > .band--tint:last-child { margin-bottom: 2.5rem; }
+@media (max-width: 37.5rem) {
+  main > .band--tint:last-child { margin-bottom: 2rem; }
+}
+
+/* ===== アクセス：地図の右の「お問い合わせ」カードを mapsidePoster.png の見た目に（全版） ===== */
+/* 地図とカードの並び：デスクトップはカードを広く（480px）、地図はカードの高さに合わせる */
+@media (min-width: 73.8125rem) {
+  .access-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); align-items: stretch; }
+}
+@media (min-width: 53.8125rem) {
+  .access-grid .map-embed { height: 100%; min-height: 21rem; aspect-ratio: auto; }
+}
+.access-grid .contact-content {
+  position: relative; overflow: hidden; isolation: isolate; gap: 0;
+  padding: 1.75rem 1.75rem 2.25rem; border: 1px solid #cfe9d8; border-radius: 1.25rem;
+  background: #fff; box-shadow: 0 1px 2px rgb(8 96 47 / 4%), 0 6px 18px rgb(8 96 47 / 6%);
+}
+/* 下の端のゆるい波 */
+.access-grid .contact-content::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 2.75rem; pointer-events: none;
+  background: no-repeat 0 0 / 100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E%3Cpath d='M0 60C300 115 650 95 1000 25V120H0Z' fill='%23eef7f1'/%3E%3Cpath d='M300 120C580 104 820 80 1000 50V120Z' fill='%23d4eedd'/%3E%3C/svg%3E"); }
+/* 右上の葉（飾り） */
+.contact-leaves { position: absolute; z-index: -1; top: 0; right: 0; width: min(46%, 15rem); height: auto; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to top, transparent, #000 35%); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, #000 55%, transparent), linear-gradient(to top, transparent, #000 35%); mask-composite: intersect; }
+/* 見出し：人のアイコン｜Contact／お問い合わせ */
+.contact-head { display: flex; align-items: center; gap: 1rem; padding-bottom: .75rem; margin-bottom: 1.25rem; background: linear-gradient(90deg, #7fd39f, #c6ebd2 70%, transparent) no-repeat left bottom / 75% 2px; }
+.contact-head-icon { width: 3.5rem; height: 2.625rem; color: var(--color-brand); stroke-width: 2.6; }
+.contact-head > div { padding-left: 1rem; border-left: 1px solid #b2dbc0; }
+.contact-eyebrow { color: var(--color-brand); font: 600 .9375rem/1.4 var(--font-english); letter-spacing: .12em; }
+.access-grid .contact-title { color: var(--color-text); font-size: clamp(1.625rem, 1.3rem + .8vw, 2rem); line-height: 1.3; }
+/* 電話・メール */
+.contact-links { display: grid; gap: .75rem; }
+.access-grid .contact-content a.contact-phone, .access-grid .contact-content a.contact-email {
+  display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: center; gap: .875rem;
+  min-height: 4.25rem; padding: .625rem 1rem; border-radius: 1rem; text-align: left; font-size: 1rem; }
+.access-grid .contact-content a.contact-phone { border: 0; color: #fff; background: linear-gradient(100deg, #12a058 0%, #0b7a3e 55%, #08602f 100%); box-shadow: 0 4px 12px rgb(8 96 47 / 18%); }
+.access-grid .contact-content a.contact-phone:is(:hover, :focus-visible) { background: #08602f; }
+.access-grid .contact-content a.contact-email { border: 1px solid var(--color-brand); color: var(--color-heading); background: #fff; }
+.contact-links svg { width: 2rem; height: 2rem; }
+.contact-email svg { color: var(--color-brand-strong); }
+.contact-link-text { display: grid; padding-left: .875rem; border-left: 1px solid currentColor; line-height: 1.3; }
+.contact-phone .contact-link-text { border-left-color: rgb(255 255 255 / 70%); }
+.contact-email .contact-link-text { border-left-color: #8fceaa; }
+.contact-link-label { font-size: .875rem; font-weight: 700; }
+.contact-link-value { font-size: .9375rem; font-weight: 700; overflow-wrap: anywhere; }
+.contact-phone .contact-link-value { font-size: 1.625rem; letter-spacing: .02em; white-space: nowrap; overflow-wrap: normal; }
+/* FAX：両側に線、真ん中に薄い緑のピル */
+.access-grid .contact-fax { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; font-size: 1.0625rem; font-weight: 700; }
+.access-grid .contact-fax::before, .access-grid .contact-fax::after { content: ""; flex: 1 1 0; height: 1px; background: #b2dbc0; }
+.contact-fax-pill { display: inline-flex; align-items: center; gap: .75rem; padding: .5rem 1.25rem; border-radius: 999px; background: var(--color-surface); color: var(--color-text); white-space: nowrap; }
+.contact-fax-pill svg { width: 1.5rem; height: 1.5rem; color: var(--color-brand-strong); }
+.contact-fax-pill > span { padding-left: .75rem; border-left: 1px solid #8fceaa; }
+/* 建物のイラスト（カードの左右いっぱい） */
+.contact-illust { display: block; width: calc(100% + 3.5rem); max-width: none; height: auto; margin: .75rem -1.75rem 0; }
+/* 所在地 */
+.contact-address-head { display: flex; align-items: center; gap: .625rem; }
+.contact-address-head svg { width: 1.75rem; height: 1.75rem; color: var(--color-brand); }
+.contact-address-head .contact-eyebrow { padding-right: .75rem; border-right: 1px solid #b2dbc0; }
+.contact-address-title { margin: 0; color: var(--color-text); font-size: 1.375rem; font-weight: 700; line-height: 1.4; }
+.access-grid .contact-address { display: grid; gap: .75rem; margin-top: .5rem; font-style: normal; }
+.contact-postal { font-size: 1.125rem; font-weight: 500; }
+.contact-chips { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.contact-chips li { display: flex; align-items: center; gap: .625rem; min-height: 2.75rem; padding: .375rem 1rem; border-radius: 999px; background: var(--color-surface); font-size: .9375rem; line-height: 1.4; }
+.contact-chips svg { width: 1.5rem; height: 1.5rem; color: var(--color-brand-strong); }
+/* スマホ */
+@media (max-width: 37.5rem) {
+  .access-grid .contact-content { padding: 1.25rem 1rem 2rem; }
+  .contact-illust { width: calc(100% + 2rem); margin-inline: -1rem; }
+  .contact-head-icon { width: 2.75rem; height: 2.0625rem; }
+  .contact-head { gap: .75rem; }
+  .contact-head > div { padding-left: .75rem; }
+  .access-grid .contact-content a.contact-phone, .access-grid .contact-content a.contact-email { grid-template-columns: 1.75rem minmax(0, 1fr); gap: .625rem; padding-inline: .875rem; }
+  .contact-links svg { width: 1.625rem; height: 1.625rem; }
+  .contact-link-text { padding-left: .625rem; }
+  .contact-phone .contact-link-value { font-size: 1.375rem; }
+  .contact-postal { font-size: 1rem; }
+}
+@media (max-width: 22.4375rem) {
+  .contact-fax-pill { padding-inline: .875rem; gap: .5rem; }
+  .contact-fax-pill > span { padding-left: .5rem; }
+  .contact-phone .contact-link-value { font-size: 1.25rem; }
+  .contact-chips li { padding-inline: .75rem; font-size: .875rem; }
+}
+.contact-nowrap { white-space: nowrap; }
+.contact-links { grid-template-columns: minmax(0, 1fr); }
+.contact-email .contact-link-value { font-size: 1.0625rem; }
+@media (max-width: 37.5rem) {
+  .contact-leaves { width: min(38%, 10rem); }
+  .contact-email .contact-link-value { font-size: .9375rem; }
+}
+@media (max-width: 22.4375rem) {
+  .access-grid .contact-content { padding-inline: .875rem; }
+  .contact-illust { width: calc(100% + 1.75rem); margin-inline: -.875rem; }
+  .contact-head-icon { width: 2.25rem; height: 1.6875rem; }
+  .contact-head { gap: .5rem; }
+  .contact-head > div { padding-left: .625rem; }
+  .access-grid .contact-title { font-size: 1.375rem; }
+  .access-grid .contact-content a.contact-phone, .access-grid .contact-content a.contact-email { grid-template-columns: 1.5rem minmax(0, 1fr); gap: .5rem; padding-inline: .625rem; }
+  .contact-links svg { width: 1.375rem; height: 1.375rem; }
+  .contact-link-text { padding-left: .5rem; }
+  .contact-email .contact-link-value { font-size: .875rem; }
+  .access-grid .contact-fax::before, .access-grid .contact-fax::after { display: none; }
+  .access-grid .contact-fax { justify-content: center; font-size: 1rem; }
+}
+@media (max-width: 18.6875rem) {
+  .contact-phone .contact-link-value { font-size: 1.125rem; }
+  .contact-fax-pill { padding-inline: .625rem; font-size: .9375rem; }
+}
+@media (max-width: 18.6875rem) {
+  .contact-head-icon { display: none; }
+  .contact-head > div { padding-left: 0; border-left: 0; }
+  .access-grid .contact-title { font-size: 1.25rem; }
+  .contact-address-head { flex-wrap: wrap; row-gap: 0; }
+  .contact-address-head .contact-eyebrow { padding-right: 0; border-right: 0; }
+  .contact-address-title { width: 100%; }
+  .contact-postal { font-size: .875rem; }
+  .contact-chips li { gap: .375rem; padding-inline: .625rem; font-size: .8125rem; }
+  .contact-chips svg { width: 1.25rem; height: 1.25rem; }
+  .contact-chips .contact-nowrap { white-space: normal; }
+}
+@media (max-width: 37.5rem) {
+  .access-grid .contact-fax::before, .access-grid .contact-fax::after { display: none; }
+  .access-grid .contact-fax { justify-content: center; }
+}
+
+/* お問い合わせカード：299px 以下で電話番号・メール・FAX がカードからはみ出さないように */
+@media (max-width: 18.6875rem) {
+  .access-grid .contact-content a.contact-phone, .access-grid .contact-content a.contact-email { grid-template-columns: 1.25rem minmax(0, 1fr); gap: .375rem; padding-inline: .375rem; }
+  .contact-links svg { width: 1.25rem; height: 1.25rem; }
+  .contact-link-text { padding-left: .375rem; }
+  .contact-phone .contact-link-value { font-size: .9375rem; letter-spacing: 0; }
+  .contact-email .contact-link-value { font-size: .8125rem; }
+  /* FAX は番号の途中で折り返さないよう、アイコンを隠して1行に収める（見出しのアイコンと同じ扱い） */
+  .contact-fax-pill { padding-inline: .625rem; font-size: .8125rem; }
+  .contact-fax-pill svg { display: none; }
+  .contact-fax-pill > span { padding-left: 0; border-left: 0; }
+}
+
+/* ===== 看護師長の写真（nurse1.jpg：トップ）。縦長写真なので、頭が切れないよう上寄せで枠いっぱいに ===== */
+.staff-profile img.staff-portrait--nurse { object-fit: cover; object-position: 50% 6%; }
+
+/* ===== 臨床検査技師（gishi1.jpg）・医療事務（jimu1.jpg）の写真：トップ。看護師長と同じく上寄せで枠いっぱいに ===== */
+.staff-profile img:is(.staff-portrait--gishi, .staff-portrait--jimu) { object-fit: cover; }
+.staff-profile img.staff-portrait--gishi { object-position: 50% 3%; }
+.staff-profile img.staff-portrait--jimu { object-position: 50% 14%; }
+
+/* ===== お問い合わせカード 調整2：高さを低く・イラストを小さく・見出しを所在地と同じ大きさに・英字を大文字に（全版） ===== */
+.access-grid .contact-content { padding: 1.375rem 1.5rem 1.75rem; }
+.access-grid .contact-content::after { height: 2.25rem; }
+.access-grid .contact-head { gap: .75rem; padding-bottom: .5rem; margin-bottom: 1rem; }
+.access-grid .contact-head-icon { width: 2.5rem; height: 1.875rem; }
+.access-grid .contact-head > div { padding-left: .75rem; }
+.access-grid .contact-title, .access-grid .contact-address-title { font-size: 1.375rem; line-height: 1.35; }
+.access-grid .contact-eyebrow { font-size: .8125rem; letter-spacing: .14em; text-transform: uppercase; }
+.access-grid .contact-links { gap: .625rem; }
+.access-grid .contact-content a.contact-phone, .access-grid .contact-content a.contact-email { min-height: 3.5rem; padding-block: .5rem; }
+.access-grid .contact-phone .contact-link-value { font-size: 1.5rem; }
+.access-grid .contact-fax { margin-top: .75rem; }
+.access-grid .contact-fax-pill { padding-block: .375rem; }
+/* イラスト：左右いっぱいをやめて、中央に小さく。左右の端はぼかして地になじませる */
+.access-grid .contact-illust { width: min(78%, 20rem); margin: .375rem auto .25rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent); }
+.access-grid .contact-address { gap: .5rem; margin-top: .375rem; }
+.access-grid .contact-chips { gap: .375rem; }
+.access-grid .contact-chips li { min-height: 2.5rem; padding-block: .25rem; }
+@media (max-width: 37.5rem) {
+  .access-grid .contact-content { padding: 1.125rem 1rem 1.5rem; }
+  .access-grid .contact-phone .contact-link-value { font-size: 1.375rem; }
+  .access-grid .contact-illust { width: min(86%, 18rem); }
+}
+@media (max-width: 22.4375rem) {
+  .access-grid .contact-content { padding-inline: .875rem; }
+  .access-grid .contact-head-icon { width: 2.125rem; height: 1.625rem; }
+  .access-grid .contact-phone .contact-link-value { font-size: 1.25rem; }
+}
+@media (max-width: 18.6875rem) {
+  .access-grid .contact-title, .access-grid .contact-address-title { font-size: 1.25rem; }
+  .access-grid .contact-phone .contact-link-value { font-size: 1.125rem; }
+}
+/* 299px 以下：電話番号を 15px に戻して、緑のボタンからはみ出さないように（調整2の 1.125rem を上書き） */
+@media (max-width: 18.6875rem) {
+  .access-grid .contact-phone .contact-link-value { font-size: .9375rem; }
+}
+
+/* 医療事務（jimu1_up.jpg）：顔の大きさを看護師長・臨床検査技師にそろえるため、寄せて切り出した写真に変更 */
+.staff-profile img.staff-portrait--jimu { object-position: 50% 6%; }
+
+/* ===== よくあるご質問（トップ）：1行の高さを、お知らせと同じにする（全版） ===== */
+/* お知らせは「行の高さ＋下線1px」、よくあるご質問は下線が行の高さに含まれるため、1px 足してそろえる */
+.faq-list a { min-height: calc(3.625rem + 1px); }
+@media (max-width: 37.5rem) {
+  .faq-list a { min-height: calc(3.5rem + 1px); }
+}
+
+/* ===== 院内システムのご案内（staff.html）。メニューには出さないページ ===== */
+.staff-lead { max-width: 48rem; line-height: 1.9; }
+.staff-open { max-width: 56rem; margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: 1.25rem; background: var(--color-surface); }
+.staff-open h2 { color: var(--color-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.staff-open ol { margin: .75rem 0 1.25rem; padding-left: 1.5em; list-style: decimal; line-height: 1.8; }
+.staff-open .staff-open-button { border-color: #0b7a3e; background: #0b7a3e; color: #fff; }
+.staff-open .staff-open-button:is(:hover, :focus-visible) { background: #08602f; color: #fff; }
+.staff-open .staff-open-button:active { background: #064a24; color: #fff; }
+.staff-note { margin-top: 1rem; color: var(--color-muted); font-size: .875rem; line-height: 1.8; }
+.staff-feature { max-width: 56rem; margin-top: 3.5rem; }
+.staff-feature h2 { display: flex; align-items: center; gap: .75rem; color: var(--color-heading); font-size: 1.375rem; font-weight: 700; line-height: 1.5; }
+.staff-num { display: inline-grid; flex: none; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--color-brand); color: #fff; font-size: 1rem; }
+.staff-feature p { margin-top: .75rem; line-height: 1.9; }
+.staff-feature p a { color: var(--color-heading); text-decoration: underline; }
+.staff-feature figure { margin: 1.25rem 0 0; }
+.staff-feature img { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); border-radius: .75rem; background: #fff; box-shadow: 0 1px 2px rgb(8 96 47 / 4%), 0 6px 18px rgb(8 96 47 / 6%); }
+.staff-feature figcaption { margin-top: .625rem; color: var(--color-muted); font-size: .875rem; }
+.staff-system { max-width: 56rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: .875rem; line-height: 1.9; }
+@media (max-width: 37.5rem) {
+  .staff-open { padding: 1.25rem; }
+  .staff-feature { margin-top: 2.5rem; }
+  .staff-feature h2 { font-size: 1.25rem; }
+}
+
+/* ===== 個人情報の取り扱い（privacy.html）とフッター・予約フォームのリンク ===== */
+.privacy > * { max-width: 48rem; }
+.privacy-contact .nb { white-space: nowrap; }
+.privacy-lead { line-height: 1.9; }
+.privacy section { margin-top: 2.5rem; }
+.privacy h2 { padding-bottom: .5rem; border-bottom: 1px solid var(--color-line); color: var(--color-heading); font-size: 1.25rem; font-weight: 700; line-height: 1.5; }
+.privacy h3 { margin-top: 1.25rem; color: var(--color-text); font-size: 1rem; font-weight: 700; line-height: 1.6; }
+.privacy p { margin-top: .75rem; line-height: 1.9; }
+.privacy ul { margin-top: .5rem; padding-left: 1.4em; list-style: disc; line-height: 1.9; }
+.privacy li + li { margin-top: .25rem; }
+.privacy-contact { padding: 1.25rem 1.5rem; border-radius: 1.25rem; background: var(--color-surface); }
+.privacy-contact h2 { padding-bottom: 0; border-bottom: 0; }
+.privacy-contact a { color: var(--color-heading); font-weight: 700; text-decoration: underline; }
+.privacy-date { margin-top: 2.5rem; color: var(--color-muted); font-size: .875rem; text-align: right; }
+.footer-legal { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.25rem; }
+.footer-legal a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-heading); font-size: .8125rem; text-decoration: underline; text-underline-offset: .2em; }
+.form-agree .form-privacy-link { margin-top: .25rem; }
+.form-privacy-link a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--color-heading); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 37.5rem) {
+  .privacy section { margin-top: 2rem; }
+  .privacy-contact { padding: 1.25rem; }
+}
+
+/* ===== 院内システム 操作説明書（staff-manual.html） ===== */
+.staff-open .staff-manual-button { margin-left: .75rem; }
+.manual > * { max-width: 48rem; }
+.manual-lead, .manual p { line-height: 1.9; }
+.manual p { margin-top: .75rem; }
+.manual a:not(.button) { color: var(--color-heading); text-decoration: underline; text-underline-offset: .2em; }
+.manual-toc { margin-top: 2rem; padding: 1.25rem 1.5rem; border-radius: 1.25rem; background: var(--color-surface); }
+.manual-toc .manual-toc-title { margin: 0; color: var(--color-heading); font-weight: 700; }
+.manual-toc ol { margin-top: .5rem; padding-left: 1.5em; list-style: decimal; line-height: 2; }
+.manual section { margin-top: 3rem; scroll-margin-top: 1.5rem; }
+.manual h2 { padding-bottom: .5rem; border-bottom: 1px solid var(--color-line); color: var(--color-heading); font-size: 1.375rem; font-weight: 700; line-height: 1.5; }
+.manual h3 { margin-top: 1.75rem; color: var(--color-heading); font-size: 1.0625rem; font-weight: 700; line-height: 1.6; }
+.manual-steps { margin-top: .75rem; padding: 0; list-style: none; counter-reset: step; }
+.manual-steps li { position: relative; padding-left: 2.5rem; line-height: 1.9; counter-increment: step; }
+.manual-steps li + li { margin-top: .625rem; }
+.manual-steps li::before { content: counter(step); position: absolute; top: .15em; left: 0; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--color-brand); color: #fff; font-size: .875rem; font-weight: 700; line-height: 1; }
+.manual-tip { padding: 1rem 1.25rem; border-left: 4px solid var(--color-brand); border-radius: 0 .75rem .75rem 0; background: #fff; font-size: .9375rem; }
+.manual-tip strong { color: var(--color-heading); }
+.manual code { display: inline-block; max-width: 100%; padding: .1em .4em; border-radius: .25rem; background: var(--color-surface); font-size: .9em; line-height: 1.6; overflow-wrap: anywhere; }
+.manual-badge { display: inline-block; margin-inline: .2em; padding: 0 .5em; border-radius: .375rem; font-size: .875rem; font-weight: 700; line-height: 1.6; }
+.manual-badge.is-new { background: #fde8e7; color: #b3261e; }
+.manual-badge.is-doing { background: #fdf0e1; color: #a2510b; }
+.manual figure { margin: 1.25rem 0 0; }
+.manual img { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); border-radius: .75rem; background: #fff; box-shadow: 0 1px 2px rgb(8 96 47 / 4%), 0 6px 18px rgb(8 96 47 / 6%); }
+.manual figcaption { margin-top: .5rem; color: var(--color-muted); font-size: .875rem; }
+.manual-qa dt { margin-top: 1.25rem; color: var(--color-heading); font-weight: 700; line-height: 1.6; }
+.manual-qa dt::before { content: "Q. "; }
+.manual-qa dd { margin: .375rem 0 0; padding-left: 1.6em; line-height: 1.9; }
+.manual-list { margin-top: .75rem; padding-left: 1.4em; list-style: disc; line-height: 1.9; }
+.manual-list li + li { margin-top: .375rem; }
+@media (max-width: 37.5rem) {
+  .staff-open .staff-manual-button { margin: .75rem 0 0; }
+  .manual section { margin-top: 2.5rem; }
+  .manual h2 { font-size: 1.25rem; }
+  .manual-toc { padding: 1.25rem; }
+}
+@media print {
+  .site-header, .site-footer, .manual-toc, .breadcrumb { display: none !important; }
+  .manual section { break-inside: auto; }
+  .manual figure, .manual-tip, .manual-qa dt { break-inside: avoid; }
+}
+
+/* フッター：「©佐藤医院」を左の「個人情報の取り扱い」と同じ大きさに（全版） */
+.footer-legal small { font-size: .8125rem; }
+.footer-legal { flex: none; }
+
+/* ===== デスクトップ（1181px 以上）のヒーロー：3枚の写真を順番に表示（2026-11-15）
+   文字（.hero-copy）は写真ごとに位置を変える：外観＝左下 / 受付＝右下 / 待合＝左上
+   タブレット・スマホ（1180px 以下）は従来の .hero-image と .hero-copy のまま ===== */
+.hero-slides, .hero-dots { display: none; }
+@media (min-width: 73.8125rem) {
+  .hero { position: relative; }
+  .hero-media { position: relative; aspect-ratio: 3 / 1; }
+  .hero-media .hero-image { display: none; }
+  .hero-slides { display: block; position: absolute; inset: 0; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-slide.is-active { opacity: 1; }
+  .hero-media .hero-slide > img { display: block; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+  .hero-band { position: absolute; width: 42%; height: 42%; pointer-events: none; }
+  .hero-band svg { display: block; width: 100%; height: 100%; stroke: none; } /* 全体の svg 指定（線あり）を打ち消す */
+  .hero-slide[data-pos="bl"] .hero-band { left: 0; bottom: 0; }
+  .hero-slide[data-pos="br"] .hero-band { right: 0; bottom: 0; transform: scaleX(-1); }
+  .hero-slide[data-pos="tl"] .hero-band { left: 0; top: 0; }
+
+  .hero-copy { position: absolute; z-index: 1; width: auto; max-width: none; height: auto; margin: 0; padding: 0; overflow: visible; clip: auto; transition: opacity .6s ease; }
+  .hero-copy.is-hidden { opacity: 0; }
+  .hero-copy[data-pos="bl"] { left: 2vw; bottom: 1.4vw; }
+  .hero-copy[data-pos="tl"] { left: 2vw; top: 1.4vw; }
+  .hero-copy[data-pos="br"] { right: 2vw; bottom: 1.4vw; text-align: right; }
+
+  .hero-clinic { color: var(--color-brand-strong); font: 700 max(11px, 1.1vw)/1.2 var(--font-english); letter-spacing: .05em; }
+  .hero-clinic-ja { display: none; }
+  .hero-clinic-en { display: inline; }
+  .hero-copy h1 { margin: .15vw 0 .1vw; color: #0d3a22; /* 黒に近い緑 */ font: 700 3.2vw/1.15 var(--font-heading); letter-spacing: .03em; }
+  .hero-tagline { display: block; color: var(--color-brand-strong); font: 500 max(10px, .85vw)/1.2 var(--font-english); letter-spacing: .05em; }
+
+  .hero-facts { display: flex; margin-top: .6vw; color: var(--color-heading); }
+  .hero-copy[data-pos="br"] .hero-facts { justify-content: flex-end; }
+  .hero-facts > div { display: flex; flex-direction: column; align-items: flex-start; gap: .2vw; padding: 0 1.1vw; border-left: 1px solid var(--color-brand); line-height: 1.2; }
+  .hero-facts > div:first-child { padding-left: 0; border-left: 0; }
+  .hero-facts > div:last-child { padding-right: 0; }
+  .hero-copy[data-pos="br"] .hero-facts > div { align-items: flex-end; }
+  .hero-facts dt { display: inline-block; padding: .3vw .9vw; border-radius: 999px; background: var(--color-brand-strong); color: #fff; font-size: max(9px, .72vw); font-weight: 700; letter-spacing: .05em; line-height: 1; }
+  .hero-facts dd { margin: 0; font-size: max(11px, 1.05vw); font-weight: 700; letter-spacing: .01em; }
+  .hero-tel-link { color: inherit; text-decoration: none; }
+  .hero-tel-link:hover { text-decoration: underline; }
+  .hero-tel-number { font-family: "Helvetica Neue", Arial, sans-serif; font-size: max(12px, 1.15vw); } /* ハイフンを数字の中央の高さに */
+  .hero-tel-hint { display: none; }
+
+  .hero-dots { display: flex; gap: 10px; position: absolute; z-index: 2; top: 2vw; right: 2.6vw; }
+  .hero-dots button { width: 10px; height: 10px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: rgb(255 255 255 / 45%); cursor: pointer; }
+  .hero-dots button[aria-current="true"] { background: #fff; }
+}
+
+/* ===== タブレット・スマホ（1180px 以下）のヒーロー：文字の入っていない3枚を8秒ごとに切り替え（2026-11-15）
+   3：2の枠に3：1の写真を入れるため、横の半分だけが見える。人物が切れないよう写真ごとに見せる位置を指定
+   （--slide-x：0% = 左端、100% = 右端）。文字は従来どおり写真の下 ===== */
+@media (max-width: 73.75rem) {
+  .hero { position: relative; }
+  .hero-media { position: relative; }
+  .hero-media .hero-image { display: none; }
+  .hero-slides { display: block; position: absolute; inset: 0; }
+  .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .hero-slide.is-active { opacity: 1; }
+  .hero-media .hero-slide > img { object-position: var(--slide-x, 50%) 50%; }
+  .hero-slide[data-pos="bl"] { --slide-x: 60%; } /* 外観：ケヤキと入口の親子 */
+  .hero-slide[data-pos="br"] { --slide-x: 20%; } /* 受付：スタッフと親子 */
+  .hero-slide[data-pos="tl"] { --slide-x: 40%; } /* 待合：高齢の夫婦 */
+  .hero-band { display: none; }
+  .hero-dots { display: flex; gap: 8px; position: absolute; z-index: 2; top: .75rem; right: .75rem; }
+  .hero-dots button { width: 9px; height: 9px; padding: 0; border: 1px solid #fff; border-radius: 50%; background: rgb(255 255 255 / 45%); cursor: pointer; }
+  .hero-dots button[aria-current="true"] { background: #fff; }
+}
+
+/* お知らせ横の受付写真はスマホ（600px 以下）だけ消す。
+   デスクトップ・タブレットでは表示する（2026-11） */
+@media (max-width: 37.5rem) {
+  .news-photo { display: none; }
+}
+
+/* ===== ヘッダー：外観のケヤキから色を取ったデザイン（B案「若葉の線」2026-11-15）
+   下の境目に若葉色→緑の細い線と、ケヤキの葉をぼかした細い帯。メニューに乗せると葉の形の点 ===== */
+.site-header{position:relative;background:linear-gradient(180deg,rgb(250 249 244/96%),rgb(246 248 240/96%));}
+.site-header::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:url("../assets/images/header-leaves.jpg") center/cover;filter:saturate(1.8);opacity:.75;pointer-events:none}
+.site-header::before{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#7fb446 20%,#0b7a3e 50%,#7fb446 80%,transparent)}
+.primary-nav a{color:#1f2b29;letter-spacing:.04em;position:relative}
+.primary-nav a:hover{text-decoration:none;color:#0b7a3e}
+.primary-nav a::after{content:"";position:absolute;left:50%;bottom:.2rem;width:6px;height:6px;margin-left:-3px;border-radius:50% 0;background:#7fb446;transform:rotate(45deg) scale(0);transition:.2s}
+.primary-nav a:hover::after{transform:rotate(45deg) scale(1)}
+.button.header-tel{background:#0d3a22;border-color:#0d3a22;border-radius:999px}
+.button.header-reservation{border-radius:999px;border-color:#7fb446;color:#0d3a22;background:#f3f8ea}
+/* 下層ページの現在地：下線ではなく、緑の文字＋葉の形の点で示す（sub.css の下線を上書き） */
+.site-header .primary-nav a[aria-current="page"] { color: #0b7a3e; text-decoration: none; }
+.site-header .primary-nav a[aria-current="page"]::after { transform: rotate(45deg) scale(1); }
+
+/* ---------- フッター：院内システムのご案内へのリンク（全版） ---------- */
+.footer-legal a.footer-staff-link { gap: .35em; font-family: var(--font-heading); font-weight: 700; }
+.footer-legal a.footer-privacy-link { font-weight: 700; }
+.footer-staff-link svg { flex: none; }
+
+/* ---------- フッター：タブレット・スマホは行間を詰める（デスクトップは変えない） ---------- */
+@media (max-width: 73.75rem) {
+  .footer-nav a { min-height: 2rem; }
+  .footer-nav ul { row-gap: 0; }
+  .footer-bottom address { line-height: 1.5; }
+  .footer-bottom address a, .footer-legal a { min-height: 2rem; }
+}
+@media (max-width: 37.5rem) {
+  .site-footer { padding-block: 1rem; }
+  .footer-top, .footer-bottom { gap: .5rem; }
+  .footer-bottom { margin-top: .5rem; padding-top: .5rem; }
+  .footer-legal small { margin-left: auto; }
+}
+
+/* デスクトップ：確認済みのメニュー位置とボタン間隔 */
+@media (min-width: 73.8125rem) {
+  .site-header { padding-right: 1.5rem; }
+  .site-header .primary-nav { transform: translateX(-8px); }
+  .header-actions { gap: 1.25rem; }
+}
+
+/* お知らせ：写真右端の48px分を一覧の幅に回す（デスクトップ） */
+.news-photo-crop { display: contents; }
+@media (min-width: 73.8125rem) {
+  .news-layout { grid-template-columns: 11.9375rem minmax(0, 29.5rem) minmax(0, 1fr); }
+  .news-photo-crop { display: block; overflow: hidden; border-radius: .875rem; }
+  .news-photo-crop .news-photo { width: calc(100% + 3rem); max-width: none; border-radius: 0; }
+}
+
+/* FAQ：写真の表示は維持し、下余白20pxと各列の縦中央揃え（デスクトップ） */
+@media (min-width: 73.8125rem) {
+  .faq { padding-bottom: 1.25rem; }
+  .faq + .access { padding-top: 0; }
+  .faq-layout { min-height: 21.75rem; align-items: center; }
+  .faq-heading { align-self: center; padding-top: 0; }
+  .faq-photo { aspect-ratio: 405 / 348; object-fit: cover; object-position: center bottom; }
+}
+
+/* スタッフ紹介：英字と日本語の見出しを同じ中央線にそろえる */
+.staff-heading > div:first-child { text-align: center; }
+
+/* スタッフ紹介：日本語見出しと本文の上端をそろえ、STAFFは上へ出す（デスクトップ） */
+@media (min-width: 73.8125rem) {
+  .staff-heading { align-items: start; }
+  .staff-heading > div:first-child { position: relative; margin-top: 0; }
+  .staff-heading .section-title { margin-top: 0; }
+  .staff-heading .eyebrow { position: absolute; inset: auto 0 calc(100% + .375rem); }
+}
+
+/* 院長挨拶：ボタンと署名を上下2段の右揃えにする（デスクトップ） */
+@media (min-width: 73.8125rem) {
+  .message-actions { flex-direction: column; align-items: flex-end; }
+}
+
+/* お知らせの新着マーク「NEW」（トップページ・お知らせ一覧。js/news.js が院内システムの「新着マークを付ける」に合わせて付ける）
+   タイトルより小さく控えめに。ラベルの中では改行せず、タイトルは文節の切れ目で改行し、1〜2文字だけが次の行に落ちないようにする */
+.news-new {
+  display: inline-block; margin-right: .5em; padding: .0625rem .4375rem; border-radius: .1875rem;
+  background: var(--color-brand); color: #fff; font: 700 .75rem/1.5 var(--font-english); letter-spacing: .06em;
+  vertical-align: .2em; white-space: nowrap;
+}
+.news-title.has-new { word-break: auto-phrase; text-wrap: pretty; }
+
+/* フッター：架空設定の断り書き（フッターの一番下・全版。2026-11-16） */
+.site-footer .footer-note { margin-top: .25rem; font-size: .75rem; line-height: 1.5; text-align: right; overflow-wrap: anywhere; }
