@@ -197,3 +197,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   html { scroll-behavior: auto; }
   * { transition: none !important; }
 }
+
+/* ヒーローの英文見出し（もとの文言） */
+.hero h1.hero-title-en { font-family: "Manrope", sans-serif; font-weight: 700; letter-spacing: -.04em; line-height: 1.08; font-size: clamp(44px, 7vw, 92px); }
+.hero h1.hero-title-en em { color: #a8dfe6; font-style: normal; }
