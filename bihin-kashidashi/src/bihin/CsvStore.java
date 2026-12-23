@@ -15,6 +15,9 @@ import java.util.List;
  */
 public class CsvStore {
 
+    /** WindowsのExcelで開いたときに文字化けしないよう、ファイルの先頭に付ける印（BOM） */
+    private static final String BOM = "\uFEFF";
+
     private final Path itemsFile;
     private final Path historyFile;
 
@@ -47,7 +50,7 @@ public class CsvStore {
 
     public void saveItems(List<Item> items) throws IOException {
         List<String> lines = new ArrayList<>();
-        lines.add("管理番号,品名,保管場所,借りている人,部署,貸出日,返却予定日");
+        lines.add(BOM + "管理番号,品名,保管場所,借りている人,部署,貸出日,返却予定日");
         for (Item it : items) {
             lines.add(String.join(",",
                     quote(it.code()), quote(it.name()), quote(it.place()),
@@ -75,7 +78,7 @@ public class CsvStore {
 
     public void appendHistory(HistoryEntry e) throws IOException {
         if (!Files.exists(historyFile)) {
-            Files.writeString(historyFile, "日時,内容,管理番号,品名,借りた人\n", StandardCharsets.UTF_8);
+            Files.writeString(historyFile, BOM + "日時,内容,管理番号,品名,借りた人\n", StandardCharsets.UTF_8);
         }
         String line = String.join(",",
                 quote(e.at().withNano(0).toString()), quote(e.action()), quote(e.code()),
